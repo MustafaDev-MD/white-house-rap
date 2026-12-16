@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-ink: #0c1731;
+    --color-ink-deep: #08132a;
+    --color-cobalt: #1749d1;
+    --color-cobalt-dark: #133bb0;
+    --color-mist: #edf3ff;
+    --color-paper: #f7f9fd;
+    --color-line: #dce5f2;
+    --color-muted: #4b5872;
+    --color-night-panel: #131f36;
+    --color-night-line: #2b3853;
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+
+    --color-accent: var(--color-cobalt);
+    --color-accent-content: var(--color-cobalt-dark);
+    --color-accent-foreground: var(--color-white);
+}
+
+@layer theme {
+    .dark {
+        --color-accent: #a9c4ff;
+        --color-accent-content: #b4cbff;
+        --color-accent-foreground: var(--color-ink);
+    }
+}
+
+@layer base {
+
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply  !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+@layer components {
+    .site-container {
+        @apply mx-auto w-full max-w-[81rem] px-5 sm:px-8 lg:px-12;
+    }
+
+    .site-heading {
+        @apply font-semibold leading-[0.99] tracking-[-0.065em];
+    }
+
+    .site-button {
+        @apply inline-flex min-h-11 items-center justify-center gap-2.5 rounded-lg border border-transparent bg-cobalt px-4 py-2.5 text-sm font-semibold text-white hover:bg-cobalt-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt;
+    }
+
+    .site-button-outline {
+        @apply border-line bg-white text-ink hover:border-cobalt hover:bg-mist dark:border-night-line dark:bg-night-panel dark:text-white dark:hover:bg-ink;
+    }
+
+    .site-text-link {
+        @apply inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-cobalt-dark hover:underline dark:text-blue-200;
+    }
+
+    .site-hero-shade {
+        background: linear-gradient(90deg, #08142b 1%, rgb(8 20 43 / 96%) 23%, rgb(8 20 43 / 76%) 40%, rgb(8 20 43 / 12%) 72%), linear-gradient(0deg, rgb(8 20 43 / 82%), transparent 40%);
+    }
+
+    .site-video-dialog::backdrop {
+        background: rgb(4 10 24 / 88%);
+    }
+
+    .site-copy {
+        @apply text-base leading-7 text-muted dark:text-blue-100/75;
+    }
+
+    .site-panel {
+        @apply rounded-2xl border border-line bg-white dark:border-night-line dark:bg-night-panel;
+    }
+}
+
+@media (max-width: 47.999rem) {
+    .site-hero-shade {
+        background: linear-gradient(90deg, rgb(8 20 43 / 88%), rgb(8 20 43 / 30%)), linear-gradient(0deg, #08142b 4%, rgb(8 20 43 / 23%) 93%);
+    }
+}
