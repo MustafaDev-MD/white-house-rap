@@ -37,13 +37,17 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Setup Application
+      - name: Install PHP dependencies
         run: |
           composer install --no-interaction --prefer-dist
           cp .env.example .env
           php artisan key:generate --no-interaction
-          npm ci
-          npm run build
+
+      - name: Install frontend dependencies
+        run: npm install --no-fund --no-audit
+
+      - name: Build frontend assets
+        run: npm run build
 
       - name: Run CI Checks
         run: composer ci:check
