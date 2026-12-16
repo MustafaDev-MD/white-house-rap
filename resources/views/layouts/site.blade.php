@@ -14,7 +14,7 @@
 
                 <nav aria-label="Main navigation" class="hidden items-center gap-8 text-[0.925rem] font-medium text-muted md:flex dark:text-blue-100/75">
                     <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif class="py-2 hover:text-cobalt aria-[current=page]:font-semibold aria-[current=page]:text-cobalt-dark dark:hover:text-white dark:aria-[current=page]:text-white">Home</a>
-                    <a href="{{ route('home') }}#topics" @if (request()->routeIs('topics.*')) aria-current="location" @endif class="py-2 hover:text-cobalt aria-[current=location]:font-semibold aria-[current=location]:text-cobalt-dark dark:hover:text-white dark:aria-[current=location]:text-white">Explore topics</a>
+                    <a href="{{ route('topics.index') }}" @if (request()->routeIs('topics.index')) aria-current="page" @endif @class(['py-2 hover:text-cobalt dark:hover:text-white', 'font-semibold text-cobalt-dark dark:text-white' => request()->routeIs('topics.*')])>Explore topics</a>
                     <a href="{{ route('membership') }}" @if (request()->routeIs('membership')) aria-current="page" @endif class="py-2 hover:text-cobalt aria-[current=page]:font-semibold aria-[current=page]:text-cobalt-dark dark:hover:text-white dark:aria-[current=page]:text-white">Membership</a>
                 </nav>
 
@@ -35,7 +35,7 @@
                     </summary>
                     <nav aria-label="Mobile navigation" class="absolute inset-x-0 top-full flex flex-col gap-1 border-y border-line bg-white px-5 py-3 shadow-md dark:border-night-line dark:bg-ink-deep">
                         <a href="{{ route('home') }}" class="rounded-md px-3 py-3 font-medium hover:bg-mist dark:hover:bg-night-panel">Home</a>
-                        <a href="{{ route('home') }}#topics" class="rounded-md px-3 py-3 font-medium hover:bg-mist dark:hover:bg-night-panel">Explore topics</a>
+                        <a href="{{ route('topics.index') }}" @if (request()->routeIs('topics.index')) aria-current="page" @endif class="rounded-md px-3 py-3 font-medium hover:bg-mist dark:hover:bg-night-panel">Explore topics</a>
                         <a href="{{ route('membership') }}" class="rounded-md px-3 py-3 font-medium hover:bg-mist dark:hover:bg-night-panel">Membership</a>
                         @auth
                             <a href="{{ route('dashboard') }}" class="site-button mt-2 self-start">My account</a>

@@ -10,7 +10,7 @@
                 <p class="site-copy">Check here for updates about the project and new publications.</p>
             </div>
         </div>
-        <a href="{{ route('home') }}#topics" class="site-text-link mt-5">Browse all topics <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
+        <a href="{{ route('topics.index') }}" class="site-text-link mt-5">Browse all topics <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
     </section>
 </x-layouts::site>
 

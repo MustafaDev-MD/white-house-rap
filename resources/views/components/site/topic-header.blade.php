@@ -2,7 +2,7 @@
 
 <header class="border-b border-line bg-paper dark:border-night-line dark:bg-ink">
     <div class="site-container py-8 sm:py-12">
-        <a href="{{ route('home') }}#topics" class="site-text-link mb-5"><flux:icon.arrow-left class="size-4" aria-hidden="true" /> All topics</a>
+        <a href="{{ route('topics.index') }}" class="site-text-link mb-5"><flux:icon.arrow-left class="size-4" aria-hidden="true" /> All topics</a>
         <div class="grid items-center gap-8 md:grid-cols-[1.03fr_1fr] lg:gap-16">
             <div>
                 <span class="mb-5 grid size-11 place-items-center rounded-xl bg-mist text-cobalt-dark dark:bg-blue-400/15 dark:text-blue-200">

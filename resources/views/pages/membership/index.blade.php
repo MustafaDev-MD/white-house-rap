@@ -2,7 +2,7 @@
     <section class="border-b border-line bg-paper dark:border-night-line dark:bg-ink">
         <div class="site-container grid items-center gap-9 py-12 sm:py-16 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
             <div>
-                <a href="{{ route('home') }}#topics" class="site-text-link mb-4"><flux:icon.arrow-left class="size-4" aria-hidden="true" /> All topics</a>
+                <a href="{{ route('topics.index') }}" class="site-text-link mb-4"><flux:icon.arrow-left class="size-4" aria-hidden="true" /> All topics</a>
                 <h1 class="site-heading text-[clamp(3rem,6.8vw,6rem)]">Membership</h1>
                 <p class="site-copy mt-5 max-w-lg sm:text-lg">A White House Rap membership is required to access restricted material in Theoretical Metaphysics Research and Mineral Resources.</p>
             </div>

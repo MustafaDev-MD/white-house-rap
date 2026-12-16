@@ -6,8 +6,20 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'welcome')->name('home');
 
 Route::prefix('topics')->name('topics.')->group(function (): void {
-    foreach (config('topics') as $slug => $topic) {
-        Route::view($slug, 'pages.topics.'.$slug, ['topic' => $topic])->name($slug);
+    Route::view('/', 'pages.topics.index')->name('index');
+
+    $topicViews = [
+        'theoretical-metaphysics-research' => 'pages.topics.theoretical-metaphysics-research',
+        'music' => 'pages.topics.music',
+        'psychological-wellbeing' => 'pages.topics.psychological-wellbeing',
+        'mineral-resources' => 'pages.topics.mineral-resources',
+        'notice-board' => 'pages.topics.notice-board',
+        'members-chat' => 'pages.topics.members-chat',
+        'intellectual-property' => 'pages.topics.intellectual-property',
+    ];
+
+    foreach ($topicViews as $slug => $view) {
+        Route::view($slug, $view, ['topic' => config('topics.'.$slug)])->name($slug);
     }
 });
 

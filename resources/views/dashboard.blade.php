@@ -24,7 +24,7 @@
             </section>
         </div>
 
-        <a href="{{ route('home') }}#topics" class="site-button mt-7">Explore topics <flux:icon.arrow-up-right class="size-4" aria-hidden="true" /></a>
+        <a href="{{ route('topics.index') }}" class="site-button mt-7">Explore topics <flux:icon.arrow-up-right class="size-4" aria-hidden="true" /></a>
     </div>
 </x-layouts::app>
 

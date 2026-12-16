@@ -5,7 +5,7 @@
     {{ filled($title ?? null) ? $title.' | White House Rap' : 'White House Rap' }}
 </title>
 
-<link rel="icon" href="{{ asset('media/mark.png') }}" type="image/png">
+<link rel="icon" href="{{ asset('media/white-house-rap-favicon.png') }}" type="image/png" sizes="64x64">
 
 @if (filled($description ?? null))
     <meta name="description" content="{{ $description }}">

@@ -28,7 +28,7 @@
                     {{ __('Membership') }}
                 </flux:sidebar.item>
 
-                <flux:sidebar.item icon="arrow-up-right" :href="route('home').'#topics'">
+                <flux:sidebar.item icon="arrow-up-right" :href="route('topics.index')">
                     {{ __('Explore topics') }}
                 </flux:sidebar.item>
             </flux:sidebar.nav>

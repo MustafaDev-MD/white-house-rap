@@ -15,17 +15,39 @@ dataset('public topics', [
 test('the homepage links to all seven public topics', function () {
     $response = $this->get('/');
 
-    $response->assertOk()->assertSee('Play rollercoaster video');
+    $response->assertOk()
+        ->assertSee('Play rollercoaster video')
+        ->assertSee('href="'.url('/topics').'"', false);
 
     foreach (['theoretical-metaphysics-research', 'music', 'psychological-wellbeing', 'mineral-resources', 'notice-board', 'members-chat', 'intellectual-property'] as $slug) {
         $response->assertSee('href="'.url('/topics/'.$slug).'"', false);
     }
 });
 
+test('the topics page lists the seven topic cards', function () {
+    $response = $this->get('/topics');
+
+    $response->assertOk()
+        ->assertSeeText('Explore topics')
+        ->assertSeeInOrder([
+            '<ul aria-label="Topics"',
+            'Theoretical Metaphysics Research',
+            'Music',
+            'Psychological Wellbeing',
+            'Mineral Resources',
+            'Notice Board',
+            'Members Chat',
+            'Intellectual Property',
+            '</ul>',
+        ], false);
+});
+
 test('public topic pages show their own title and introduction', function (string $slug, string $title, string $heading) {
     $response = $this->get('/topics/'.$slug);
 
-    $response->assertOk()->assertSeeText([$title, $heading]);
+    $response->assertOk()
+        ->assertSeeText([$title, $heading])
+        ->assertSee('href="'.url('/topics').'"', false);
 })->with('public topics');
 
 test('unknown topic pages return a branded not found response', function () {
@@ -72,6 +94,7 @@ test('the sitemap lists public pages and omits account screens', function () {
 
     $response->assertOk()
         ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
+        ->assertSee('<loc>'.url('/topics').'</loc>', false)
         ->assertSee('<loc>'.url('/topics/music').'</loc>', false)
         ->assertSee('<loc>'.url('/membership').'</loc>', false)
         ->assertDontSee(url('/membership/checkout'))

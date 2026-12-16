@@ -5,9 +5,14 @@ on:
     branches:
       - main
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   ci:
@@ -22,17 +27,122 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
+          extensions: pdo_sqlite
           tools: composer:v2
           coverage: none
 
       - name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: Setup Application
-        run: composer setup
+        run: |
+          composer install --no-interaction --prefer-dist
+          cp .env.example .env
+          php artisan key:generate --no-interaction
+          npm ci
+          npm run build
 
       - name: Run CI Checks
         run: composer ci:check
+
+      - name: Package production release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (vars.CPANEL_HOST != '' || vars.CPANEL_FTPS_HOST != '')
+        run: |
+          composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+          tar --exclude='*.sqlite*' -czf "$RUNNER_TEMP/cpanel-release.tar.gz" \
+            app artisan bootstrap config database public resources routes vendor
+
+      - name: Deploy to cPanel over SSH
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.CPANEL_HOST != '' && vars.CPANEL_FTPS_HOST == ''
+        env:
+          CPANEL_HOST: ${{ vars.CPANEL_HOST }}
+          CPANEL_PORT: ${{ vars.CPANEL_PORT || '22' }}
+          CPANEL_USER: ${{ vars.CPANEL_USER }}
+          CPANEL_DOCUMENT_ROOT: ${{ vars.CPANEL_DOCUMENT_ROOT }}
+          CPANEL_PHP_BIN: ${{ vars.CPANEL_PHP_BIN || '/usr/local/bin/ea-php84' }}
+          CPANEL_SITE_URL: ${{ vars.CPANEL_SITE_URL || 'https://white-house-rap.com' }}
+          CPANEL_SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+          CPANEL_KNOWN_HOSTS: ${{ secrets.CPANEL_KNOWN_HOSTS }}
+        run: |
+          : "${CPANEL_USER:?Set the CPANEL_USER repository variable}"
+          : "${CPANEL_DOCUMENT_ROOT:?Set the CPANEL_DOCUMENT_ROOT repository variable}"
+          : "${CPANEL_SSH_KEY:?Set the CPANEL_SSH_KEY repository secret}"
+          : "${CPANEL_KNOWN_HOSTS:?Set the CPANEL_KNOWN_HOSTS repository secret}"
+          [[ "$CPANEL_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ && "$CPANEL_USER" =~ ^[a-zA-Z0-9_]+$ ]]
+          [[ "$CPANEL_SITE_URL" == https://* ]]
+
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          printf '%s\n' "$CPANEL_SSH_KEY" | tr -d '\r' > "$ssh_dir/key"
+          printf '%s\n' "$CPANEL_KNOWN_HOSTS" | tr -d '\r' > "$ssh_dir/known_hosts"
+          chmod 600 "$ssh_dir/key"
+          ssh_options=(-i "$ssh_dir/key" -o "Port=$CPANEL_PORT" -o BatchMode=yes -o IdentitiesOnly=yes
+            -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$ssh_dir/known_hosts" -o ConnectTimeout=15)
+          server="$CPANEL_USER@$CPANEL_HOST"
+          release_id="$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+
+          ssh "${ssh_options[@]}" "$server" 'umask 077; mkdir -p "$HOME/white-house-rap/incoming"'
+          scp "${ssh_options[@]}" "$RUNNER_TEMP/cpanel-release.tar.gz" \
+            "$server:white-house-rap/incoming/$release_id.tar.gz"
+          printf -v deploy_command 'bash -s -- %q %q %q %q' \
+            "$release_id" "$CPANEL_DOCUMENT_ROOT" "$CPANEL_PHP_BIN" "$CPANEL_SITE_URL"
+          ssh "${ssh_options[@]}" "$server" "$deploy_command" < .github/deploy-cpanel.sh
+
+      - name: Deploy to cPanel over FTPS
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.CPANEL_FTPS_HOST != ''
+        shell: bash
+        env:
+          CPANEL_FTPS_HOST: ${{ vars.CPANEL_FTPS_HOST }}
+          CPANEL_FTPS_PORT: ${{ vars.CPANEL_FTPS_PORT || '21' }}
+          CPANEL_FTPS_USER: ${{ secrets.CPANEL_FTPS_USER }}
+          CPANEL_FTPS_PASSWORD: ${{ secrets.CPANEL_FTPS_PASSWORD }}
+        run: |
+          : "${CPANEL_FTPS_USER:?Set the CPANEL_FTPS_USER repository secret}"
+          : "${CPANEL_FTPS_PASSWORD:?Set the CPANEL_FTPS_PASSWORD repository secret}"
+          [[ "$CPANEL_FTPS_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
+          [[ "$CPANEL_FTPS_PORT" =~ ^[0-9]{1,5}$ ]]
+
+          credentials="$CPANEL_FTPS_USER:$CPANEL_FTPS_PASSWORD"
+          credentials=${credentials//\\/\\\\}
+          credentials=${credentials//\"/\\\"}
+          [[ "$credentials" != *$'\n'* && "$credentials" != *$'\r'* ]]
+          ftps() {
+            printf 'user = "%s"\n' "$credentials" | \
+              curl --config - --ssl-reqd --silent --show-error --connect-timeout 15 "$@"
+          }
+
+          release_id="$GITHUB_SHA-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT"
+          ftp_url="ftp://$CPANEL_FTPS_HOST:$CPANEL_FTPS_PORT"
+          ftps --max-time 240 --upload-file "$RUNNER_TEMP/cpanel-release.tar.gz" \
+            --quote "-RNFR $release_id.part" --quote "-RNTO $release_id.tar.gz" \
+            "$ftp_url/$release_id.part"
+          echo 'Release uploaded. Waiting for the cPanel Cron Job to apply it.'
+
+          deadline=$((SECONDS + 420))
+          while (( SECONDS < deadline )); do
+            if status=$(ftps --max-time 20 "$ftp_url/$release_id.status" 2>/dev/null); then
+              case "$status" in
+                deployed) exit 0 ;;
+                failed) echo 'The cPanel deployment failed. Check ~/white-house-rap/deploy.log in File Manager.' >&2; exit 1 ;;
+              esac
+            fi
+            sleep 10
+          done
+          echo 'cPanel did not acknowledge the release. Check the FTP directory, Cron Jobs, and deploy.log.' >&2
+          exit 1
+
+      - name: Check the live website
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (vars.CPANEL_HOST != '' || vars.CPANEL_FTPS_HOST != '')
+        env:
+          CPANEL_SITE_URL: ${{ vars.CPANEL_SITE_URL || 'https://white-house-rap.com' }}
+        run: |
+          [[ "$CPANEL_SITE_URL" == https://* ]]
+          health_status=$(curl --fail --silent --show-error --retry 3 --max-time 20 \
+            --output /dev/null --write-out '%{http_code}' "${CPANEL_SITE_URL%/}/up")
+          if [[ "$health_status" != '200' ]]; then
+            echo "Expected HTTP 200 from the Laravel health endpoint, got $health_status." >&2
+            exit 1
+          fi
