@@ -57,7 +57,7 @@ jobs:
         run: |
           composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
           tar --exclude='*.sqlite*' -czf "$RUNNER_TEMP/cpanel-release.tar.gz" \
-            app artisan bootstrap config database public resources routes vendor
+            app artisan bootstrap composer.json config database public resources routes vendor
 
       - name: Deploy to cPanel over SSH
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.CPANEL_HOST != '' && vars.CPANEL_FTPS_HOST == ''
@@ -144,9 +144,11 @@ jobs:
           CPANEL_SITE_URL: ${{ vars.CPANEL_SITE_URL || 'https://white-house-rap.com' }}
         run: |
           [[ "$CPANEL_SITE_URL" == https://* ]]
-          health_status=$(curl --fail --silent --show-error --retry 3 --max-time 20 \
-            --output /dev/null --write-out '%{http_code}' "${CPANEL_SITE_URL%/}/up")
-          if [[ "$health_status" != '200' ]]; then
-            echo "Expected HTTP 200 from the Laravel health endpoint, got $health_status." >&2
-            exit 1
-          fi
+          for path in /up / /topics; do
+            status=$(curl --silent --show-error --retry 3 --max-time 20 \
+              --output /dev/null --write-out '%{http_code}' "${CPANEL_SITE_URL%/}$path")
+            if [[ "$status" != '200' ]]; then
+              echo "Expected HTTP 200 from $path, got $status." >&2
+              exit 1
+            fi
+          done
