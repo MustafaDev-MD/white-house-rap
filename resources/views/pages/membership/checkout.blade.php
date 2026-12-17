@@ -5,7 +5,7 @@
             <div>
                 <h1 id="checkout-heading" class="site-heading text-4xl sm:text-5xl">Membership checkout</h1>
                 <p class="site-copy mt-4">Worldpay checkout is currently unavailable. You can manage your account and browse public topics in the meantime.</p>
-                <a href="{{ route('dashboard') }}" class="site-button mt-6">Back to account <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
+                <a href="{{ route(config('features.dashboard') ? 'dashboard' : 'profile.edit') }}" class="site-button mt-6">Back to account <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
             </div>
             <div class="site-panel p-6">
                 <h2 class="text-xl font-semibold">Order summary</h2>

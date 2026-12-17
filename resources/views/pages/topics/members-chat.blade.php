@@ -9,7 +9,9 @@
             </div>
             <div class="flex flex-wrap gap-3 md:justify-end">
                 <a href="{{ route('topics.notice-board') }}" class="site-button">Visit Notice Board <flux:icon.arrow-up-right class="size-4" aria-hidden="true" /></a>
-                <a href="{{ route('membership') }}" class="site-button border-blue-100/30 bg-white/10 hover:bg-white/20">View membership</a>
+                @if (config('features.accounts') && config('features.membership'))
+                    <a href="{{ route('membership') }}" class="site-button border-blue-100/30 bg-white/10 hover:bg-white/20">View membership</a>
+                @endif
             </div>
         </div>
     </section>

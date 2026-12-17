@@ -6,15 +6,17 @@
     <body class="min-h-screen bg-paper dark:bg-ink-deep">
         <flux:sidebar sticky collapsible="mobile" class="border-e border-line bg-white dark:border-night-line dark:bg-night-panel">
             <flux:sidebar.header>
-                <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
+                <x-app-logo :sidebar="true" href="{{ route(config('features.accounts') && config('features.dashboard') ? 'dashboard' : 'profile.edit') }}" wire:navigate />
                 <flux:sidebar.collapse class="lg:hidden" />
             </flux:sidebar.header>
 
             <flux:sidebar.nav>
                 <flux:sidebar.group :heading="__('My account')" class="grid">
-                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                        {{ __('Dashboard') }}
-                    </flux:sidebar.item>
+                    @if (config('features.accounts') && config('features.dashboard'))
+                        <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
+                            {{ __('Dashboard') }}
+                        </flux:sidebar.item>
+                    @endif
                     <flux:sidebar.item icon="user-circle" :href="route('profile.edit')" :current="request()->routeIs('profile.edit')" wire:navigate>
                         {{ __('Profile') }}
                     </flux:sidebar.item>
@@ -24,9 +26,11 @@
             <flux:spacer />
 
             <flux:sidebar.nav>
-                <flux:sidebar.item icon="credit-card" :href="route('membership')">
-                    {{ __('Membership') }}
-                </flux:sidebar.item>
+                @if (config('features.accounts') && config('features.membership'))
+                    <flux:sidebar.item icon="credit-card" :href="route('membership')">
+                        {{ __('Membership') }}
+                    </flux:sidebar.item>
+                @endif
 
                 <flux:sidebar.item icon="arrow-up-right" :href="route('topics.index')">
                     {{ __('Explore topics') }}

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureSiteFeatureIsEnabled;
 use Laravel\Fortify\Features;
 
 return [
@@ -73,7 +74,11 @@ return [
     |
     */
 
-    'home' => '/dashboard',
+    'home' => '/topics',
+
+    'redirects' => [
+        'register' => '/email/verify',
+    ],
 
     /*
     |--------------------------------------------------------------------------
@@ -101,7 +106,7 @@ return [
     |
     */
 
-    'middleware' => ['web'],
+    'middleware' => ['web', EnsureSiteFeatureIsEnabled::class.':accounts'],
 
     /*
     |--------------------------------------------------------------------------

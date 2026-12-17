@@ -1,22 +1,33 @@
-<x-layouts::site :title="$topic['title']" :description="$topic['summary']" :canonical="route('topics.mineral-resources')">
-    <x-site.topic-header :$topic />
+<x-layouts::site :title="$topic['title']" :meta-title="$topic['meta_title']" :description="$topic['meta_description']" :canonical="route('topics.mineral-resources')">
+    <x-site.topic-header :$topic introduction="I am researching Earth’s mineral resources and how satellite data and new computing methods might help guide exploration." />
 
-    <div class="site-container grid gap-8 py-12 sm:py-16 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-        <article>
-            <h2 class="site-heading text-4xl">From the ground up</h2>
-            <p class="site-copy mt-4">Minerals are part of the objects we use, the infrastructure we rely on, and the landscapes we live in. Understanding where a material comes from helps explain why some uses are practical and what it takes to bring it into circulation.</p>
-            <div class="mt-7 grid gap-4 sm:grid-cols-2">
-                <section class="rounded-xl border border-line bg-paper p-5 dark:border-night-line dark:bg-night-panel">
-                    <h3 class="font-semibold">Formation and properties</h3>
-                    <p class="site-copy mt-2 text-sm">How geological conditions shape a mineral’s composition and structure.</p>
-                </section>
-                <section class="rounded-xl border border-line bg-paper p-5 dark:border-night-line dark:bg-night-panel">
-                    <h3 class="font-semibold">Use and sourcing</h3>
-                    <p class="site-copy mt-2 text-sm">How a material’s properties, availability, and processing affect where it’s used.</p>
-                </section>
-            </div>
-        </article>
+    <div class="site-container grid items-start gap-8 py-12 sm:py-16 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
+        <div class="space-y-9">
+            <section aria-labelledby="goce-data">
+                <h2 id="goce-data" class="site-heading text-3xl sm:text-4xl">The data from GOCE</h2>
+                <p class="site-copy mt-4">The European Space Agency’s Gravity field and steady-state Ocean Circulation Explorer measured Earth’s gravity from orbit. I am working with public GOCE satellite data to improve the resolution of the gravity field.</p>
+                <a href="https://www.esa.int/Applications/Observing_the_Earth/GOCE2" class="site-text-link mt-4">Read about the ESA mission <flux:icon.arrow-up-right class="size-4" aria-hidden="true" /></a>
+            </section>
+            <section aria-labelledby="why-gravity">
+                <h2 id="why-gravity" class="site-heading text-3xl sm:text-4xl">Why gravity helps</h2>
+                <p class="site-copy mt-4">Rocks of different densities can affect Earth’s gravity field by small amounts. Variations known as gravity anomalies can point to structures below the surface. A more detailed gravity model can help identify areas worth closer geological investigation. Confirming a mineral deposit requires further evidence.</p>
+            </section>
+            <section aria-labelledby="mineral-work">
+                <h2 id="mineral-work" class="site-heading text-3xl sm:text-4xl">What I am doing now</h2>
+                <ul class="site-copy mt-4 list-disc space-y-2 ps-5">
+                    <li>Working with currently available public GOCE satellite data.</li>
+                    <li>Increasing the resolution of Earth’s gravity field.</li>
+                    <li>Identifying areas of interest for mineral exploration.</li>
+                </ul>
+            </section>
+            <section aria-labelledby="mineral-goal">
+                <h2 id="mineral-goal" class="site-heading text-3xl sm:text-4xl">Looking further ahead</h2>
+                <p class="site-copy mt-4">I plan to try a different analysis method on a quantum computer. My long-term research goal is a single map of the world’s major mineral resources, including oil and gold reserves. This work will take time and funding.</p>
+                <p class="site-copy mt-3">If you work in geoscience, quantum computing or research funding, I would like to hear from you.</p>
+                <a href="{{ route('contact') }}" class="site-text-link mt-5">Contact Me about collaboration <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
+            </section>
+        </div>
+
         <x-site.research-access />
     </div>
 </x-layouts::site>
-

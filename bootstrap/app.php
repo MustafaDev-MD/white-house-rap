@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\EnsureSiteFeatureIsEnabled;
+use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->prependToPriorityList(AuthenticatesRequests::class, EnsureSiteFeatureIsEnabled::class);
+        $middleware->redirectUsersTo(fn (): string => config()->string('fortify.home'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

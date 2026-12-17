@@ -9,7 +9,7 @@
     <div class="site-container py-10 sm:py-14">
         <p class="site-copy mb-6 flex items-start gap-2.5 text-sm">
             <flux:icon.lock-closed class="mt-1.5 size-4 shrink-0" aria-hidden="true" />
-            <span>Restricted research requires membership and a signed NDA.</span>
+            <span>Technical material is reserved for approved researchers under NDA.</span>
         </p>
         <ul aria-label="Topics" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5">
             @foreach (config('topics') as $slug => $topic)

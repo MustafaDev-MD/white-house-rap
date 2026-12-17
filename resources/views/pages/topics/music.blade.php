@@ -1,26 +1,19 @@
-<x-layouts::site :title="$topic['title']" :description="$topic['summary']" :canonical="route('topics.music')">
-    <x-site.topic-header :$topic />
+<x-layouts::site :meta-title="$topic['meta_title']" :description="$topic['meta_description']" :canonical="route('topics.music')">
+    <x-site.topic-header :$topic heading="Music by White House Rap" introduction="Music has always run alongside my research and writing. Updates and releases under White House Rap are coming soon." />
 
-    <section class="site-container py-12 sm:py-16" aria-labelledby="music-heading">
-        <h2 id="music-heading" class="site-heading text-4xl">The craft behind the sound</h2>
-        <div class="mt-7 grid gap-4 md:grid-cols-3">
-            <article class="site-panel p-6">
-                <flux:icon.musical-note class="mb-4 size-6 text-cobalt dark:text-blue-200" aria-hidden="true" />
-                <h3 class="text-xl font-semibold">Writing</h3>
-                <p class="site-copy mt-2">A beat, phrase, or melody can give a piece its starting point. The arrangement decides how that idea returns and changes.</p>
-            </article>
-            <article class="site-panel p-6">
-                <flux:icon.microphone class="mb-4 size-6 text-cobalt dark:text-blue-200" aria-hidden="true" />
-                <h3 class="text-xl font-semibold">Recording</h3>
-                <p class="site-copy mt-2">A performance can change character with the placement of a microphone, the room it’s recorded in, or the space left between sounds.</p>
-            </article>
-            <article class="site-panel p-6">
-                <flux:icon.speaker-wave class="mb-4 size-6 text-cobalt dark:text-blue-200" aria-hidden="true" />
-                <h3 class="text-xl font-semibold">Listening</h3>
-                <p class="site-copy mt-2">Listen again for a single detail such as the bass line or the way the voice enters. Familiar music can open up on a second pass.</p>
-            </article>
-        </div>
-        <a href="{{ route('topics.notice-board') }}" class="site-text-link mt-6">Check for publication updates <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
-    </section>
+    <div class="site-container grid gap-6 py-12 sm:py-16 md:grid-cols-2">
+        <section class="site-panel p-6 sm:p-8" aria-labelledby="listen">
+            <flux:icon.musical-note class="size-6 text-cobalt dark:text-blue-200" aria-hidden="true" />
+            <h2 id="listen" class="site-heading mt-4 text-3xl sm:text-4xl">Recordings and releases</h2>
+            <p class="site-copy mt-4">Music and recordings are coming soon. I will post release news and listening links on the Notice Board.</p>
+            <a href="{{ route('topics.notice-board') }}" class="site-text-link mt-5">Read the latest notices <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
+        </section>
+
+        <section class="site-panel p-6 sm:p-8" aria-labelledby="music-enquiries">
+            <flux:icon.microphone class="size-6 text-cobalt dark:text-blue-200" aria-hidden="true" />
+            <h2 id="music-enquiries" class="site-heading mt-4 text-3xl sm:text-4xl">Booking, collaboration and press</h2>
+            <p class="site-copy mt-4">For booking, collaboration, licensing or press enquiries, use the Music subject on the Contact page.</p>
+            <a href="{{ route('contact') }}#music" class="site-text-link mt-5">Contact About Music <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
+        </section>
+    </div>
 </x-layouts::site>
-

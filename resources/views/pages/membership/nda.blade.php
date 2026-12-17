@@ -1,6 +1,6 @@
 <x-layouts::site title="Confidentiality agreement">
     <section class="site-container py-12 sm:py-16" aria-labelledby="nda-heading">
-        <a href="{{ route('dashboard') }}" class="site-text-link mb-5"><flux:icon.arrow-left class="size-4" aria-hidden="true" /> My account</a>
+        <a href="{{ route(config('features.dashboard') ? 'dashboard' : 'profile.edit') }}" class="site-text-link mb-5"><flux:icon.arrow-left class="size-4" aria-hidden="true" /> My account</a>
         <h1 id="nda-heading" class="site-heading text-4xl sm:text-5xl">Confidentiality agreement</h1>
         <p class="site-copy mt-4 max-w-2xl">A signed non-disclosure agreement is required to view restricted research.</p>
 
