@@ -20,7 +20,7 @@
         <div class="site-container flex min-h-[inherit] flex-col justify-end gap-7 pb-5 pt-24 sm:gap-10 sm:pb-8 lg:pb-10">
             <div class="max-w-5xl">
                 <h1 id="hero-heading" class="home-display text-[clamp(3rem,7.4vw,7.25rem)]">
-                    Physics, gravity data<br class="hidden sm:block"> <span class="text-gold">and songs.</span>
+                    Physics, gravity data <span class="text-gold sm:block">and songs.</span>
                 </h1>
                 <p class="mt-5 max-w-lg text-base leading-relaxed text-white/90 sm:text-lg">I’m Colm Benedict. I research how existence might be built, use satellite data to study Earth’s gravity, and make music under White House Rap.</p>
                 <div class="mt-7 flex flex-wrap gap-3">
