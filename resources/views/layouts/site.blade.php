@@ -9,16 +9,16 @@
     <body class="flex min-h-screen flex-col bg-white text-ink antialiased dark:bg-ink-deep dark:text-white">
         <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:text-cobalt">Skip to content</a>
 
-        <header @class(['relative z-10 border-b', 'border-white/15 bg-ink-deep text-white' => $isHome, 'border-line bg-white dark:border-night-line dark:bg-ink-deep' => ! $isHome])>
-            <div class="site-container flex min-h-[4.625rem] items-center justify-between gap-5">
+        <header class="relative z-10 border-b border-white/15 bg-ink-deep text-white">
+            <div class="site-container flex min-h-20 items-center justify-between gap-5">
                 <x-site.wordmark :href="route('home')" />
 
-                <nav aria-label="Main navigation" @class(['hidden items-center gap-5 text-[0.925rem] font-medium md:flex lg:gap-8', 'home-nav text-white/85' => $isHome, 'text-muted dark:text-blue-100/75' => ! $isHome])>
+                <nav aria-label="Main navigation" class="public-nav hidden items-center gap-5 text-sm font-medium text-white/85 md:flex lg:gap-8">
                     <a href="{{ route('home') }}" @if ($isHome) aria-current="page" @endif class="site-nav-link">Home</a>
                     <a href="{{ route('about') }}" @if (request()->routeIs('about')) aria-current="page" @endif class="site-nav-link">About</a>
                     <a href="{{ route('topics.index') }}" @if (request()->routeIs('topics.index')) aria-current="page" @endif class="site-nav-link">Explore topics</a>
                     <a href="{{ route('topics.music') }}" @if (request()->routeIs('topics.music')) aria-current="page" @endif class="site-nav-link">Music</a>
-                    <a href="{{ route('contact') }}" @if (request()->routeIs('contact')) aria-current="page" @endif class="site-nav-link">Contact</a>
+                    <a href="{{ route('contact') }}" @if (request()->routeIs('contact')) aria-current="page" @endif class="inline-flex min-h-10 items-center gap-2.5 rounded-full border border-gold/60 px-4 font-semibold text-gold transition-colors hover:bg-gold hover:text-ink-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold aria-[current=page]:border-gold">Contact <flux:icon.arrow-up-right class="size-3.5" aria-hidden="true" /></a>
                     @if (config('features.accounts') && config('features.membership'))
                         <a href="{{ route('membership') }}" @if (request()->routeIs('membership')) aria-current="page" @endif class="site-nav-link">Membership</a>
                     @endif
@@ -29,14 +29,14 @@
                         @auth
                             <a href="{{ route(config('features.dashboard') ? 'dashboard' : 'profile.edit') }}" class="site-button">My account <flux:icon.arrow-up-right class="size-4" aria-hidden="true" /></a>
                         @else
-                            <a href="{{ route('login') }}" class="text-sm font-semibold hover:text-cobalt dark:hover:text-blue-200">Log in</a>
+                            <a href="{{ route('login') }}" class="text-sm font-semibold hover:text-gold">Log in</a>
                             <a href="{{ route('register') }}" class="site-button">Create account <flux:icon.arrow-up-right class="size-4" aria-hidden="true" /></a>
                         @endauth
                     </div>
                 @endif
 
                 <details class="group md:hidden" data-site-menu>
-                    <summary @class(['flex size-11 cursor-pointer list-none items-center justify-center rounded-lg border [&::-webkit-details-marker]:hidden', 'border-white/35 text-white' => $isHome, 'border-line text-ink dark:border-night-line dark:text-white' => ! $isHome])>
+                    <summary class="flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-white/35 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
                         <span class="sr-only">Main navigation</span>
                         <flux:icon.bars-3 class="size-5 group-open:hidden" aria-hidden="true" />
                         <flux:icon.x-mark class="hidden size-5 group-open:block" aria-hidden="true" />
@@ -67,14 +67,14 @@
             {{ $slot }}
         </main>
 
-        <footer class="bg-ink-deep text-white">
+        <footer class="border-t border-gold/20 bg-ink-deep text-white">
             <div class="site-container">
                 <div class="grid gap-9 py-12 sm:grid-cols-[1.05fr_2fr] sm:py-14">
                     <div>
                         <x-site.wordmark :href="route('home')" />
                         <p class="mt-4 max-w-58 text-sm leading-6 text-blue-100/75">An independent home for research, culture, and conversation.</p>
                     </div>
-                    <nav aria-label="Footer navigation" class="grid gap-3 text-sm font-medium text-blue-100/85 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-4">
+                    <nav aria-label="Footer navigation" class="grid gap-3 border-t border-white/15 pt-5 text-sm font-medium text-blue-100/85 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-4 sm:border-s sm:border-t-0 sm:ps-8 sm:pt-0">
                         @foreach (config('topics') as $slug => $topic)
                             <a href="{{ route('topics.'.$slug) }}" class="hover:text-white hover:underline">{{ $topic['title'] }}</a>
                         @endforeach

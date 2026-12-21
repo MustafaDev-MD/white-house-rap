@@ -3,18 +3,18 @@
     description="Colm Benedict is an author, researcher and musician developing a PhD proposal. Learn about the project and why early-stage work is protected by NDA."
     :canonical="route('about')"
 >
-    <header class="border-b border-line bg-paper dark:border-night-line dark:bg-ink">
-        <div class="site-container grid items-center gap-8 py-12 sm:py-16 md:grid-cols-[1.5fr_1fr] lg:gap-16">
+    <header class="site-masthead">
+        <div class="site-container grid items-center gap-8 py-14 sm:py-20 md:grid-cols-[1.5fr_1fr] lg:gap-16">
             <div>
-                <h1 class="site-heading text-[clamp(2.75rem,6.5vw,5.5rem)]">About the project</h1>
-                <p class="site-copy mt-5 max-w-xl sm:text-lg">I am Colm Benedict, an independent researcher developing a PhD proposal. White House Rap is where I share the project alongside my music.</p>
+                <h1 class="site-masthead-title text-[clamp(2.75rem,6.5vw,5.5rem)]">About the project</h1>
+                <p class="mt-5 max-w-xl leading-relaxed text-blue-100/85 sm:text-lg">I am Colm Benedict, an independent researcher developing a PhD proposal. White House Rap is where I share the project alongside my music.</p>
             </div>
             <x-site.crest alt="White House Rap crest" class="mx-auto w-full max-w-[16rem]" />
         </div>
     </header>
 
     <div class="site-container grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
-        <div class="space-y-9">
+        <div class="site-article">
             <section aria-labelledby="about-colm">
                 <h2 id="about-colm" class="site-heading text-3xl sm:text-4xl">Who I am</h2>
                 <p class="site-copy mt-4">I am a physicist, mathematician, author, musician and businessman with an interest in fashion. I have a degree in physics. My background includes time in Professor Michael Green’s research group and attending the BritGrav and GOCE satellite conferences.</p>
@@ -36,7 +36,7 @@
             </section>
         </div>
 
-        <aside class="site-panel h-fit p-6 sm:p-8" aria-labelledby="current-projects">
+        <aside class="h-fit rounded-2xl border border-linen-line bg-linen p-6 sm:p-8 dark:border-night-line dark:bg-night-panel" aria-labelledby="current-projects">
             <h2 id="current-projects" class="site-heading text-3xl">What I am working on</h2>
             <ul class="mt-4 divide-y divide-line dark:divide-night-line">
                 <li class="py-4"><a href="{{ route('topics.theoretical-metaphysics-research') }}" class="site-text-link">Theoretical metaphysics</a><p class="site-copy mt-1">A five-stage framework for how particles, gravity and time might arise from a higher-dimensional space.</p></li>
@@ -47,7 +47,7 @@
         </aside>
     </div>
 
-    <section class="border-t border-line bg-paper dark:border-night-line dark:bg-ink" aria-labelledby="work-with-me">
+    <section class="border-t border-linen-line bg-linen dark:border-night-line dark:bg-ink" aria-labelledby="work-with-me">
         <div class="site-container py-10 sm:py-12">
             <h2 id="work-with-me" class="site-heading text-3xl sm:text-4xl">Work with me</h2>
             <p class="site-copy mt-4">If you are a physicist, researcher, funder or fellow creative, I would like to hear from you.</p>

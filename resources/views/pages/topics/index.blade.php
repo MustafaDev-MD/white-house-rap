@@ -1,13 +1,13 @@
 <x-layouts::site title="Explore topics" description="Browse the research, music and community sections of White House Rap." :canonical="route('topics.index')">
-    <header class="border-b border-line bg-paper dark:border-night-line dark:bg-ink">
-        <div class="site-container py-12 sm:py-16">
-            <h1 class="site-heading text-[clamp(3rem,7vw,6rem)]">Explore topics</h1>
-            <p class="site-copy mt-4 max-w-xl sm:text-lg">Browse the research, creative work, and community sections of White House Rap.</p>
+    <header class="site-masthead">
+        <div class="site-container py-14 sm:py-20">
+            <h1 class="site-masthead-title text-[clamp(3rem,7vw,6rem)]">Explore topics</h1>
+            <p class="mt-5 max-w-xl leading-relaxed text-blue-100/85 sm:text-lg">Browse the research, creative work, and community sections of White House Rap.</p>
         </div>
     </header>
 
     <div class="site-container py-10 sm:py-14">
-        <p class="site-copy mb-6 flex items-start gap-2.5 text-sm">
+        <p class="site-copy mb-7 flex w-fit items-start gap-2.5 rounded-lg border border-linen-line bg-linen px-4 py-2 text-sm dark:border-night-line dark:bg-ink">
             <flux:icon.lock-closed class="mt-1.5 size-4 shrink-0" aria-hidden="true" />
             <span>Technical material is reserved for approved researchers under NDA.</span>
         </p>

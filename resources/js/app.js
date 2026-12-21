@@ -17,6 +17,7 @@ if (heroVideo && videoControls) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function updateVideoControls() {
+        playbackButton.toggleAttribute('data-playing', !heroVideo.paused);
         playbackLabel.textContent = heroVideo.paused ? 'Play video' : 'Pause video';
         soundLabel.textContent = heroVideo.muted ? 'Turn sound on' : 'Mute sound';
     }

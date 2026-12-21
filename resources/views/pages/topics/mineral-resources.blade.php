@@ -2,7 +2,7 @@
     <x-site.topic-header :$topic introduction="I am researching Earth’s mineral resources and how satellite data and new computing methods might help guide exploration." />
 
     <div class="site-container grid items-start gap-8 py-12 sm:py-16 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
-        <div class="space-y-9">
+        <div class="site-article">
             <section aria-labelledby="goce-data">
                 <h2 id="goce-data" class="site-heading text-3xl sm:text-4xl">The data from GOCE</h2>
                 <p class="site-copy mt-4">The European Space Agency’s Gravity field and steady-state Ocean Circulation Explorer measured Earth’s gravity from orbit. I am working with public GOCE satellite data to improve the resolution of the gravity field.</p>
@@ -14,7 +14,7 @@
             </section>
             <section aria-labelledby="mineral-work">
                 <h2 id="mineral-work" class="site-heading text-3xl sm:text-4xl">What I am doing now</h2>
-                <ul class="site-copy mt-4 list-disc space-y-2 ps-5">
+                <ul class="site-copy mt-5 list-disc divide-y divide-line rounded-xl border border-linen-line bg-linen py-2 pe-5 ps-10 *:py-3 dark:divide-night-line dark:border-night-line dark:bg-ink">
                     <li>Working with currently available public GOCE satellite data.</li>
                     <li>Increasing the resolution of Earth’s gravity field.</li>
                     <li>Identifying areas of interest for mineral exploration.</li>

@@ -2,7 +2,7 @@
     <x-site.topic-header :$topic introduction="This page sets out my theoretical metaphysics work in plain terms. The research is unpublished and has not been peer reviewed." />
 
     <div class="site-container grid items-start gap-8 py-12 sm:py-16 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
-        <div class="space-y-9">
+        <div class="site-article">
             <section aria-labelledby="research-inspiration">
                 <h2 id="research-inspiration" class="site-heading text-3xl sm:text-4xl">The inspiration behind the work</h2>
                 <p class="site-copy mt-4">The question I began with was whether time in the Einsteinian sense has to be fundamental. It grew out of my early interest in general relativity and a hope of developing a new theory of gravity.</p>
@@ -10,7 +10,7 @@
 
             <section aria-labelledby="five-stages">
                 <h2 id="five-stages" class="site-heading text-3xl sm:text-4xl">The framework in five stages</h2>
-                <ol class="site-copy mt-5 list-decimal space-y-4 ps-6">
+                <ol class="site-copy mt-5 list-decimal divide-y divide-line rounded-xl border border-linen-line bg-linen py-2 pe-5 ps-11 marker:font-semibold marker:text-ink *:py-3 *:ps-1 dark:divide-night-line dark:border-night-line dark:bg-ink dark:marker:text-gold">
                     <li><strong class="text-ink dark:text-white">Configuration space.</strong> A higher-dimensional configuration space supplies the underlying mathematics.</li>
                     <li><strong class="text-ink dark:text-white">Local coincidence.</strong> At each point of existence, the proposed space coincides locally with ours, producing a five-dimensional manifold.</li>
                     <li><strong class="text-ink dark:text-white">Particle existence.</strong> In the framework, a particle emerges at each point of coincidence.</li>
