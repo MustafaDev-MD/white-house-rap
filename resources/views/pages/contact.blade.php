@@ -1,6 +1,6 @@
 <x-layouts::site
     meta-title="Contact Colm Benedict | Research Collaboration"
-    description="Get in touch with Colm Benedict about research collaboration, NDA access, music, wellbeing or general enquiries."
+    description="Get in touch with Colm Benedict about research collaboration, NDA access, music or general enquiries."
     :canonical="route('contact')"
 >
     <header class="border-b border-line bg-paper dark:border-night-line dark:bg-ink">
@@ -19,7 +19,6 @@
                 <li><a href="mailto:info@white-house-rap.com?subject=Research%20collaboration" class="site-panel site-text-link h-full w-full p-4">Research collaboration</a></li>
                 <li id="nda-access" class="scroll-mt-6"><a href="mailto:info@white-house-rap.com?subject=NDA%20access" class="site-panel site-text-link h-full w-full p-4">NDA access</a></li>
                 <li id="music" class="scroll-mt-6"><a href="mailto:info@white-house-rap.com?subject=Music" class="site-panel site-text-link h-full w-full p-4">Music</a></li>
-                <li><a href="mailto:info@white-house-rap.com?subject=Wellbeing" class="site-panel site-text-link h-full w-full p-4">Wellbeing</a></li>
                 <li><a href="mailto:info@white-house-rap.com?subject=General%20enquiry" class="site-panel site-text-link h-full w-full p-4">General enquiry</a></li>
                 @if (config('features.accounts') && config('features.membership'))
                     <li><a href="mailto:info@white-house-rap.com?subject=Membership" class="site-panel site-text-link h-full w-full p-4">Membership</a></li>

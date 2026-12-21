@@ -5,27 +5,28 @@ use App\Models\User;
 dataset('public topics', [
     ['/theoretical-metaphysics-research', 'Theoretical Metaphysics Research', 'The framework in five stages'],
     ['/music', 'Music by White House Rap', 'Recordings and releases'],
-    ['/psychological-wellbeing', 'Psychological Wellbeing', 'Ten-Minute Yoga with Marie-Therese'],
     ['/mineral-resources', 'Mineral Resources', 'The data from GOCE'],
     ['/topics/notice-board', 'Notice Board', 'No notices published yet'],
     ['/topics/members-chat', 'Members Chat', 'Community discussions'],
     ['/topics/intellectual-property', 'Intellectual Property', 'Working with original material'],
 ]);
 
-test('the homepage links to all seven public topics', function () {
+test('the homepage displays the rollercoaster hero and links to the public topics', function () {
     $response = $this->get('/');
 
     $response->assertOk()
-        ->assertSee('Play rollercoaster video')
-        ->assertSeeText('Physics, gravity data, songs and ten minutes of yoga.')
-        ->assertSee('href="'.url('/topics').'"', false);
+        ->assertSee('data-hero-video="'.asset('media/rollercoaster-hero.mp4').'"', false)
+        ->assertSeeText(['Physics, gravity data', 'and songs.', 'Request NDA access'])
+        ->assertSee('href="'.url('/topics').'"', false)
+        ->assertSee('href="'.route('contact').'#nda-access"', false)
+        ->assertDontSee('/psychological-wellbeing');
 
-    foreach (['/theoretical-metaphysics-research', '/music', '/psychological-wellbeing', '/mineral-resources', '/topics/notice-board', '/topics/members-chat', '/topics/intellectual-property'] as $path) {
+    foreach (['/theoretical-metaphysics-research', '/music', '/mineral-resources', '/topics/notice-board', '/topics/members-chat', '/topics/intellectual-property'] as $path) {
         $response->assertSee('href="'.url($path).'"', false);
     }
 });
 
-test('the topics page lists the seven topic cards', function () {
+test('the topics page lists the six public topic cards', function () {
     $response = $this->get('/topics');
 
     $response->assertOk()
@@ -34,13 +35,13 @@ test('the topics page lists the seven topic cards', function () {
             '<ul aria-label="Topics"',
             'Theoretical Metaphysics Research',
             'Music',
-            'Psychological Wellbeing',
             'Mineral Resources',
             'Notice Board',
             'Members Chat',
             'Intellectual Property',
             '</ul>',
-        ], false);
+        ], false)
+        ->assertDontSee('/psychological-wellbeing');
 });
 
 test('public topic pages show their own title and introduction', function (string $path, string $title, string $heading) {
@@ -55,7 +56,13 @@ test('older topic links redirect to the new canonical pages', function (string $
     $response = $this->get('/topics/'.$slug);
 
     $response->assertMovedPermanently()->assertLocation(url('/'.$slug));
-})->with(['theoretical-metaphysics-research', 'mineral-resources', 'music', 'psychological-wellbeing']);
+})->with(['theoretical-metaphysics-research', 'mineral-resources', 'music']);
+
+test('wellbeing is hidden at both its current and former URLs', function (string $path) {
+    $response = $this->get($path);
+
+    $response->assertNotFound();
+})->with(['/psychological-wellbeing', '/topics/psychological-wellbeing']);
 
 test('new informational pages are public and discoverable', function (string $path, string $heading) {
     $response = $this->get($path);
@@ -170,6 +177,7 @@ test('the sitemap lists public pages and omits account screens', function () {
         ->assertSee('<loc>'.url('/music').'</loc>', false)
         ->assertSee('<loc>'.url('/about').'</loc>', false)
         ->assertSee('<loc>'.url('/contact').'</loc>', false)
+        ->assertDontSee('/psychological-wellbeing')
         ->assertDontSee(url('/topics/music'))
         ->assertDontSee(url('/membership'))
         ->assertDontSee(url('/membership/checkout'))

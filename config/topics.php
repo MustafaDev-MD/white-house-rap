@@ -18,15 +18,6 @@ return [
         'icon' => 'musical-note',
         'protected' => false,
     ],
-    'psychological-wellbeing' => [
-        'title' => 'Psychological Wellbeing',
-        'summary' => 'Short guided sessions, including ten minutes of yoga with Marie-Therese.',
-        'meta_title' => '10 Minute Guided Yoga Session | White House Rap',
-        'meta_description' => 'Short guided wellbeing sessions, including ten minutes of yoga with Marie-Therese and a family yoga video. General information, not medical advice.',
-        'image' => 'wellbeing.webp',
-        'icon' => 'heart',
-        'protected' => false,
-    ],
     'mineral-resources' => [
         'title' => 'Mineral Resources',
         'summary' => 'Using public GOCE satellite data to refine Earth’s gravity field and identify areas worth a closer geological look.',

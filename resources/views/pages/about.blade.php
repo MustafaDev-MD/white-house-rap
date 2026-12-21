@@ -7,7 +7,7 @@
         <div class="site-container grid items-center gap-8 py-12 sm:py-16 md:grid-cols-[1.5fr_1fr] lg:gap-16">
             <div>
                 <h1 class="site-heading text-[clamp(2.75rem,6.5vw,5.5rem)]">About the project</h1>
-                <p class="site-copy mt-5 max-w-xl sm:text-lg">I am Colm Benedict, an independent researcher developing a PhD proposal. White House Rap is where I share the project alongside my music and short wellbeing sessions.</p>
+                <p class="site-copy mt-5 max-w-xl sm:text-lg">I am Colm Benedict, an independent researcher developing a PhD proposal. White House Rap is where I share the project alongside my music.</p>
             </div>
             <x-site.crest alt="White House Rap crest" class="mx-auto w-full max-w-[16rem]" />
         </div>
@@ -18,11 +18,11 @@
             <section aria-labelledby="about-colm">
                 <h2 id="about-colm" class="site-heading text-3xl sm:text-4xl">Who I am</h2>
                 <p class="site-copy mt-4">I am a physicist, mathematician, author, musician and businessman with an interest in fashion. I have a degree in physics. My background includes time in Professor Michael Green’s research group and attending the BritGrav and GOCE satellite conferences.</p>
-                <p class="site-copy mt-3">My books and wider writing live on my author website. I built this site separately so the research, music and wellbeing sessions can develop at their own pace.</p>
+                <p class="site-copy mt-3">My books and wider writing live on my author website. I built this site separately so the research and music can develop at their own pace.</p>
             </section>
             <section aria-labelledby="project-purpose">
                 <h2 id="project-purpose" class="site-heading text-3xl sm:text-4xl">What this site is for</h2>
-                <p class="site-copy mt-4">This site introduces work I hope to develop into a PhD thesis. I invite physicists and other researchers to collaborate. It is also a place to follow my music, try a wellbeing session and find out what is happening around the project.</p>
+                <p class="site-copy mt-4">This site introduces work I hope to develop into a PhD thesis. I invite physicists and other researchers to collaborate. It is also a place to follow my music and find out what is happening around the project.</p>
                 <p class="site-copy mt-3">The site is a first, tentative expression of a larger project and is still in development.</p>
             </section>
             <section aria-labelledby="early-stage-work">
@@ -42,8 +42,7 @@
                 <li class="py-4"><a href="{{ route('topics.theoretical-metaphysics-research') }}" class="site-text-link">Theoretical metaphysics</a><p class="site-copy mt-1">A five-stage framework for how particles, gravity and time might arise from a higher-dimensional space.</p></li>
                 <li class="py-4"><a href="{{ route('topics.mineral-resources') }}" class="site-text-link">Mineral resources</a><p class="site-copy mt-1">Using satellite gravity data to identify areas worth studying for mineral exploration.</p></li>
                 <li class="py-4"><h3 class="font-semibold">Space shielding</h3><p class="site-copy mt-1">I am interested in whether further EMD research could lead to magnetic shielding to protect astronauts from cosmic rays on long missions.</p></li>
-                <li class="py-4"><a href="{{ route('topics.music') }}" class="site-text-link">Music</a><p class="site-copy mt-1">Updates and releases under White House Rap are coming soon.</p></li>
-                <li class="pt-4"><a href="{{ route('topics.psychological-wellbeing') }}" class="site-text-link">Wellbeing</a><p class="site-copy mt-1">Short, practical routines for steadiness and balance.</p></li>
+                <li class="pt-4"><a href="{{ route('topics.music') }}" class="site-text-link">Music</a><p class="site-copy mt-1">Updates and releases under White House Rap are coming soon.</p></li>
             </ul>
         </aside>
     </div>

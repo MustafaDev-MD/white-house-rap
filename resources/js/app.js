@@ -6,24 +6,59 @@ mobileMenu?.addEventListener('click', (event) => {
     }
 });
 
-const videoLink = document.querySelector('[data-video-open]');
-const videoDialog = document.querySelector('[data-video-dialog]');
+const heroVideo = document.querySelector('[data-hero-video]');
+const videoControls = document.querySelector('[data-hero-video-controls]');
 
-if (videoLink && videoDialog?.showModal) {
-    const video = videoDialog.querySelector('video');
+if (heroVideo && videoControls) {
+    const playbackButton = videoControls.querySelector('[data-hero-playback]');
+    const soundButton = videoControls.querySelector('[data-hero-sound]');
+    const playbackLabel = playbackButton.querySelector('[data-control-label]');
+    const soundLabel = soundButton.querySelector('[data-control-label]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    videoLink.addEventListener('click', (event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-            return;
+    function updateVideoControls() {
+        playbackLabel.textContent = heroVideo.paused ? 'Play video' : 'Pause video';
+        soundLabel.textContent = heroVideo.muted ? 'Turn sound on' : 'Mute sound';
+    }
+
+    function playHeroVideo() {
+        if (!heroVideo.hasAttribute('src')) {
+            heroVideo.src = heroVideo.dataset.heroVideo;
         }
 
-        event.preventDefault();
-        videoDialog.showModal();
-        video.play().catch(() => {
-            // The native controls remain available when playback is blocked.
-        });
+        heroVideo.play().catch(updateVideoControls);
+    }
+
+    playbackButton.addEventListener('click', () => {
+        if (heroVideo.paused) {
+            playHeroVideo();
+        } else {
+            heroVideo.pause();
+        }
+    });
+    soundButton.addEventListener('click', () => {
+        heroVideo.muted = !heroVideo.muted;
+
+        if (!heroVideo.muted && heroVideo.paused) {
+            playHeroVideo();
+        }
     });
 
-    videoDialog.addEventListener('close', () => video.pause());
+    for (const event of ['play', 'pause', 'volumechange']) {
+        heroVideo.addEventListener(event, updateVideoControls);
+    }
+
+    reducedMotion.addEventListener('change', (event) => {
+        if (event.matches) {
+            heroVideo.pause();
+        }
+    });
+
+    videoControls.hidden = false;
+    updateVideoControls();
+
+    if (!reducedMotion.matches) {
+        playHeroVideo();
+    }
 }
 
