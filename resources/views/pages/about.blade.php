@@ -18,7 +18,7 @@
             <section aria-labelledby="about-colm">
                 <h2 id="about-colm" class="site-heading text-3xl sm:text-4xl">Who I am</h2>
                 <p class="site-copy mt-4">I am a physicist, mathematician, author, musician and businessman with an interest in fashion. I have a degree in physics. My background includes time in Professor Michael Green’s research group and attending the BritGrav and GOCE satellite conferences.</p>
-                <p class="site-copy mt-3">My books and wider writing live on my author website. I built this site separately so the research and music can develop at their own pace.</p>
+                <p class="site-copy mt-3">My books and wider writing live on <a href="https://authorcolmbenedict.com/" class="font-semibold underline decoration-brass underline-offset-4 hover:text-cobalt">my author website</a>. I built this site separately so the research and music can develop at their own pace.</p>
             </section>
             <section aria-labelledby="project-purpose">
                 <h2 id="project-purpose" class="site-heading text-3xl sm:text-4xl">What this site is for</h2>

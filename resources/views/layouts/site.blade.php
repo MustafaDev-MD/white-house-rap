@@ -6,10 +6,10 @@
     <head>
         @include('partials.head')
     </head>
-    <body class="flex min-h-screen flex-col bg-white text-ink antialiased dark:bg-ink-deep dark:text-white">
+    <body class="public-site flex min-h-screen flex-col bg-paper text-ink antialiased dark:bg-ink-deep dark:text-white">
         <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:text-cobalt">Skip to content</a>
 
-        <header class="relative z-10 border-b border-white/15 bg-ink-deep text-white">
+        <header class="relative z-10 border-b border-gold/25 bg-crest-navy text-white">
             <div class="site-container flex min-h-20 items-center justify-between gap-5">
                 <x-site.wordmark :href="route('home')" />
 
@@ -67,7 +67,7 @@
             {{ $slot }}
         </main>
 
-        <footer class="border-t border-gold/20 bg-ink-deep text-white">
+        <footer class="border-t border-gold/25 bg-crest-navy text-white">
             <div class="site-container">
                 <div class="grid gap-9 py-12 sm:grid-cols-[1.05fr_2fr] sm:py-14">
                     <div>

@@ -51,10 +51,10 @@
         </div>
     </section>
 
-    <section class="border-b border-linen-line bg-linen dark:border-night-line dark:bg-ink" aria-labelledby="introduction-heading">
+    <section class="warm-section border-b border-linen-line bg-linen text-ink" aria-labelledby="introduction-heading">
         <div class="site-container grid gap-7 py-16 sm:py-24 md:grid-cols-[1fr_1.02fr] md:items-center lg:gap-24">
             <h2 id="introduction-heading" class="home-display text-[clamp(2.75rem,5.4vw,5.1rem)]">Welcome to<br class="hidden lg:block"> White House Rap.</h2>
-            <div class="max-w-xl border-s-2 border-gold ps-5 sm:ps-7">
+            <div class="max-w-xl border-s-2 border-brass ps-5 sm:ps-7">
                 <p class="site-copy">White House Rap is the name of this site and my music project. I built it separately from my author website so the research and music could develop at their own pace.</p>
                 <p class="site-copy mt-3">Physicists can read about the framework, researchers can explore the gravity project, and anyone can follow the music. This site is a first, tentative step and is still in development.</p>
                 <a href="{{ route('about') }}" class="site-text-link mt-4">About the project <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
@@ -62,7 +62,7 @@
         </div>
     </section>
 
-    <section id="topics" class="scroll-mt-5 bg-white dark:bg-ink-deep" aria-labelledby="topics-heading">
+    <section id="topics" class="scroll-mt-5 bg-paper dark:bg-ink-deep" aria-labelledby="topics-heading">
         <div class="site-container py-14 sm:py-20">
             <div class="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 sm:mb-9">
                 <h2 id="topics-heading" class="home-display text-[clamp(2.65rem,5.1vw,4.75rem)]">Explore the topics</h2>
@@ -80,7 +80,7 @@
                 @foreach ($featuredTopics as $slug => $linkLabel)
                     @php($topic = config('topics.'.$slug))
                     <li @class(['md:row-span-2' => $loop->first])>
-                        <a href="{{ route('topics.'.$slug) }}" @class(['group relative isolate flex h-full flex-col justify-end overflow-hidden rounded-xl bg-ink-deep p-6 text-white ring-1 ring-white/10 ring-inset focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt sm:p-8', 'min-h-[22rem] md:min-h-[38rem] lg:p-10' => $loop->first, 'min-h-[17rem] md:min-h-[18rem]' => ! $loop->first])>
+                        <a href="{{ route('topics.'.$slug) }}" data-featured-topic="{{ $slug }}" @class(['group relative isolate flex h-full flex-col justify-end overflow-hidden rounded-xl bg-ink-deep p-6 text-white ring-1 ring-white/10 ring-inset focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt sm:p-8', 'min-h-[22rem] md:min-h-[38rem] lg:p-10' => $loop->first, 'min-h-[17rem] md:min-h-[18rem]' => ! $loop->first])>
                             <img src="{{ asset('media/'.$topic['image']) }}" alt="" width="768" height="341" loading="lazy" class="absolute inset-0 -z-20 size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105">
                             <div class="home-topic-shade absolute inset-0 -z-10" aria-hidden="true"></div>
                             <h3 @class(['site-heading max-w-[14ch] text-balance', 'text-3xl sm:text-5xl lg:text-6xl' => $loop->first, 'text-3xl lg:text-4xl' => ! $loop->first])>{{ $topic['title'] }}</h3>
@@ -97,10 +97,10 @@
 
     <section class="bg-linen py-12 dark:bg-ink sm:py-16" aria-labelledby="collaboration-heading">
         <div class="site-container">
-            <div class="site-masthead grid items-center gap-7 rounded-2xl border border-gold/30 p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:p-14">
+            <div class="site-masthead collaboration-panel grid items-center gap-7 rounded-2xl border border-gold/30 p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:p-14">
                 <h2 id="collaboration-heading" class="home-display text-[clamp(2.65rem,5vw,4.75rem)]">For researchers and <span class="text-gold">collaborators</span></h2>
                 <div class="max-w-xl">
-                    <p class="leading-7 text-blue-100/85 sm:text-lg">I invite physicists and researchers to collaborate as I develop this work towards a PhD thesis. Some early-stage material is sensitive for economic, political and defence reasons, so technical work is reserved for approved researchers under a non-disclosure agreement.</p>
+                    <p class="leading-7 text-white/90 sm:text-lg">I invite physicists and researchers to collaborate as I develop this work towards a PhD thesis. Some early-stage material is sensitive for economic, political and defence reasons, so technical work is reserved for approved researchers under a non-disclosure agreement.</p>
                     <div class="mt-6 flex flex-wrap gap-3">
                         <a href="{{ route('contact') }}#nda-access" class="home-action home-action-gold">Request NDA access</a>
                         <a href="{{ route('contact') }}" class="home-action home-action-light">Contact me</a>
@@ -110,7 +110,19 @@
         </div>
     </section>
 
-    <section class="border-t border-linen-line bg-linen dark:border-night-line dark:bg-ink" aria-labelledby="latest-notices-heading">
+    <section class="bg-sage text-pine" aria-labelledby="author-website-heading">
+        <div class="site-container grid items-center gap-5 py-12 sm:py-14 md:grid-cols-[1fr_auto]">
+            <div>
+                <h2 id="author-website-heading" class="site-heading text-3xl sm:text-4xl">Books and writing</h2>
+                <p class="mt-3 max-w-xl leading-relaxed">For my books and longer writing, visit my author website.</p>
+            </div>
+            <a href="https://authorcolmbenedict.com/" class="home-action border-pine bg-pine text-white hover:bg-pine/85 focus-visible:outline-pine md:justify-self-end">
+                Visit my author website <flux:icon.arrow-up-right class="size-4" aria-hidden="true" />
+            </a>
+        </div>
+    </section>
+
+    <section class="warm-section border-t border-linen-line bg-linen text-ink" aria-labelledby="latest-notices-heading">
         <div class="site-container grid gap-7 py-14 sm:py-16 md:grid-cols-2 md:items-center">
             <div>
                 <h2 id="latest-notices-heading" class="site-heading text-3xl sm:text-4xl">Latest from the Notice Board</h2>

@@ -19,6 +19,7 @@ test('the homepage displays the rollercoaster hero and links to the public topic
         ->assertSeeText(['Physics, gravity data', 'and songs.', 'Request NDA access'])
         ->assertSee('href="'.url('/topics').'"', false)
         ->assertSee('href="'.route('contact').'#nda-access"', false)
+        ->assertSee('href="https://authorcolmbenedict.com/"', false)
         ->assertDontSee('/psychological-wellbeing');
 
     foreach (['/theoretical-metaphysics-research', '/music', '/mineral-resources', '/topics/notice-board', '/topics/members-chat', '/topics/intellectual-property'] as $path) {
