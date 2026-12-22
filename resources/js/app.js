@@ -39,10 +39,6 @@ if (heroVideo && videoControls) {
     });
     soundButton.addEventListener('click', () => {
         heroVideo.muted = !heroVideo.muted;
-
-        if (!heroVideo.muted && heroVideo.paused) {
-            playHeroVideo();
-        }
     });
 
     for (const event of ['play', 'pause', 'volumechange']) {
@@ -57,9 +53,5 @@ if (heroVideo && videoControls) {
 
     videoControls.hidden = false;
     updateVideoControls();
-
-    if (!reducedMotion.matches) {
-        playHeroVideo();
-    }
 }
 
