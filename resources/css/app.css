@@ -93,6 +93,10 @@ select:focus[data-flux-control] {
         @apply border-line bg-white text-ink hover:border-cobalt hover:bg-mist dark:border-night-line dark:bg-night-panel dark:text-white dark:hover:bg-ink;
     }
 
+    .site-button-navy {
+        @apply border-crest-navy bg-crest-navy hover:border-cobalt-dark hover:bg-cobalt-dark focus-visible:outline-crest-navy;
+    }
+
     .site-text-link {
         @apply inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-cobalt-dark hover:underline dark:text-blue-200;
     }
@@ -177,6 +181,16 @@ select:focus[data-flux-control] {
 
     .collaboration-panel {
         background: radial-gradient(ellipse at 85% 0%, #274d83, transparent 72%), var(--color-crest-navy);
+    }
+
+    .site-gold-section {
+        background-image: linear-gradient(110deg, var(--color-gold-light), transparent 72%);
+        @apply border-brass/40 bg-gold text-ink-deep;
+    }
+
+    .site-gold-section .site-copy,
+    .site-gold-section .site-text-link {
+        @apply text-ink;
     }
 
     .site-masthead-title {

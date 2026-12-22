@@ -27,7 +27,7 @@
                 @endif
             </ul>
         </section>
-        <aside class="h-fit rounded-2xl border border-line bg-mist p-6 sm:p-8 dark:border-night-line dark:bg-night-panel" aria-labelledby="before-you-write">
+        <aside class="site-gold-section h-fit rounded-2xl border p-6 sm:p-8" aria-labelledby="before-you-write">
             <h2 id="before-you-write" class="site-heading text-3xl">Before you write</h2>
             <ul class="site-copy mt-4 list-disc space-y-3 ps-5">
                 <li>For research collaboration, tell me about your background and what interests you.</li>

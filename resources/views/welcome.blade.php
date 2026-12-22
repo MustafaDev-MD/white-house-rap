@@ -51,10 +51,10 @@
         </div>
     </section>
 
-    <section class="border-b border-line bg-mist dark:border-night-line dark:bg-night-panel" aria-labelledby="introduction-heading">
+    <section class="site-gold-section border-y" aria-labelledby="introduction-heading">
         <div class="site-container grid gap-7 py-16 sm:py-24 md:grid-cols-[1fr_1.02fr] md:items-center lg:gap-24">
             <h2 id="introduction-heading" class="home-display text-[clamp(2.75rem,5.4vw,5.1rem)]">Welcome to<br class="hidden lg:block"> White House Rap.</h2>
-            <div class="max-w-xl border-s-2 border-brass ps-5 sm:ps-7 dark:border-gold">
+            <div class="max-w-xl border-s-2 border-crest-navy/40 ps-5 sm:ps-7">
                 <p class="site-copy">White House Rap is the name of this site and my music project. I built it separately from my author website so the research and music could develop at their own pace.</p>
                 <p class="site-copy mt-3">Physicists can read about the framework, researchers can explore the gravity project, and anyone can follow the music. This site is a first, tentative step and is still in development.</p>
                 <a href="{{ route('about') }}" class="site-text-link mt-4">About the project <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
@@ -110,19 +110,19 @@
         </div>
     </section>
 
-    <section class="bg-blue-100 text-ink-deep dark:bg-blue-950 dark:text-white" aria-labelledby="author-website-heading">
+    <section class="site-gold-section border-y" aria-labelledby="author-website-heading">
         <div class="site-container grid items-center gap-5 py-12 sm:py-14 md:grid-cols-[1fr_auto]">
             <div>
                 <h2 id="author-website-heading" class="site-heading text-3xl sm:text-4xl">Books and writing</h2>
                 <p class="mt-3 max-w-xl leading-relaxed">For my books and longer writing, visit my author website.</p>
             </div>
-            <a href="https://authorcolmbenedict.com/" class="home-action home-action-gold focus-visible:outline-cobalt md:justify-self-end dark:focus-visible:outline-gold">
+            <a href="https://authorcolmbenedict.com/" class="site-button site-button-navy justify-self-start md:justify-self-end">
                 Visit my author website <flux:icon.arrow-up-right class="size-4" aria-hidden="true" />
             </a>
         </div>
     </section>
 
-    <section class="border-t border-line bg-mist dark:border-night-line dark:bg-night-panel" aria-labelledby="latest-notices-heading">
+    <section class="bg-mist dark:bg-night-panel" aria-labelledby="latest-notices-heading">
         <div class="site-container grid gap-7 py-14 sm:py-16 md:grid-cols-2 md:items-center">
             <div>
                 <h2 id="latest-notices-heading" class="site-heading text-3xl sm:text-4xl">Latest from the Notice Board</h2>

@@ -47,12 +47,12 @@
         </aside>
     </div>
 
-    <section class="border-t border-line bg-mist dark:border-night-line dark:bg-ink" aria-labelledby="work-with-me">
+    <section class="site-gold-section border-t" aria-labelledby="work-with-me">
         <div class="site-container py-10 sm:py-12">
             <h2 id="work-with-me" class="site-heading text-3xl sm:text-4xl">Work with me</h2>
             <p class="site-copy mt-4">If you are a physicist, researcher, funder or fellow creative, I would like to hear from you.</p>
             <div class="mt-5 flex flex-wrap items-center gap-4">
-                <a href="{{ route('contact') }}" class="site-button">Contact Me</a>
+                <a href="{{ route('contact') }}" class="site-button site-button-navy">Contact Me</a>
                 <a href="{{ route('contact') }}#nda-access" class="site-text-link">Request NDA Access <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
             </div>
         </div>
