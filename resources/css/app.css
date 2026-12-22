@@ -15,12 +15,14 @@
     --color-ink-deep: #08132a;
     --color-cobalt: #1749d1;
     --color-cobalt-dark: #133bb0;
-    --color-gold: #f2cd80;
-    --color-gold-light: #ffe3a4;
+    --color-gold: #e8bf76;
+    --color-gold-light: #f6d89e;
+    --color-gold-surface: #ead4a9;
     --color-crest-navy: #101e36;
+    --color-blue-panel: #1b3253;
     --color-brass: #9d671b;
-    --color-mist: #eaf2ff;
-    --color-paper: #f7f9fd;
+    --color-mist: #e8f0fa;
+    --color-paper: #f2f6fb;
     --color-line: #dce5f2;
     --color-muted: #4b5872;
     --color-night-panel: #131f36;
@@ -82,7 +84,7 @@ select:focus[data-flux-control] {
     }
 
     .site-heading {
-        @apply font-semibold leading-[0.99] tracking-[-0.065em];
+        @apply font-semibold leading-[1.04] tracking-[-0.048em];
     }
 
     .site-button {
@@ -94,7 +96,7 @@ select:focus[data-flux-control] {
     }
 
     .site-button-navy {
-        @apply border-crest-navy bg-crest-navy hover:border-cobalt-dark hover:bg-cobalt-dark focus-visible:outline-crest-navy;
+        @apply border-crest-navy bg-crest-navy hover:border-blue-panel hover:bg-blue-panel focus-visible:outline-crest-navy;
     }
 
     .site-text-link {
@@ -124,17 +126,17 @@ select:focus[data-flux-control] {
 
     .home-hero-shade {
         background:
-            linear-gradient(90deg, rgb(8 19 42 / 88%), rgb(14 34 66 / 58%) 43%, transparent 88%),
-            linear-gradient(0deg, var(--color-ink-deep), rgb(14 34 66 / 65%) 34%, transparent 77%);
+            linear-gradient(90deg, rgb(8 19 42 / 92%), rgb(13 29 53 / 72%) 43%, transparent 90%),
+            linear-gradient(0deg, var(--color-ink-deep), rgb(13 29 53 / 65%) 34%, transparent 77%);
     }
 
     .home-display {
-        @apply font-semibold leading-[0.97] tracking-[-0.065em] text-balance;
+        @apply font-semibold leading-[1.02] tracking-[-0.052em] text-balance;
     }
 
-    .home-hero-emphasis {
+    .site-serif {
         font-family: Georgia, Cambria, 'Times New Roman', serif;
-        @apply font-normal italic tracking-[-0.065em] text-gold;
+        @apply font-normal italic tracking-[-0.048em];
     }
 
     .home-action {
@@ -156,6 +158,15 @@ select:focus[data-flux-control] {
     [data-playing] .home-play-icon,
     [data-hero-playback]:not([data-playing]) .home-pause-icon {
         @apply hidden;
+    }
+
+    .home-topics {
+        background-image: linear-gradient(115deg, var(--color-paper), transparent 75%);
+        @apply bg-mist text-ink-deep;
+    }
+
+    .home-topics .site-text-link {
+        @apply text-cobalt-dark;
     }
 
     .home-topic-shade {
@@ -180,12 +191,14 @@ select:focus[data-flux-control] {
     }
 
     .collaboration-panel {
-        background: radial-gradient(ellipse at 85% 0%, #274d83, transparent 72%), var(--color-crest-navy);
+        background: radial-gradient(ellipse at 90% 0%, #233e61, transparent 70%), var(--color-crest-navy);
     }
 
     .site-gold-section {
-        background-image: linear-gradient(110deg, var(--color-gold-light), transparent 72%);
-        @apply border-brass/40 bg-gold text-ink-deep;
+        background-image:
+            radial-gradient(ellipse at 0% 0%, #faf0d7, transparent 70%),
+            linear-gradient(115deg, var(--color-gold-surface) 25%, #d9b575);
+        @apply border-brass/45 bg-gold-surface text-ink-deep;
     }
 
     .site-gold-section .site-copy,

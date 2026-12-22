@@ -27,15 +27,19 @@
                 @endif
             </ul>
         </section>
-        <aside class="site-gold-section h-fit rounded-2xl border p-6 sm:p-8" aria-labelledby="before-you-write">
-            <h2 id="before-you-write" class="site-heading text-3xl">Before you write</h2>
-            <ul class="site-copy mt-4 list-disc space-y-3 ps-5">
-                <li>For research collaboration, tell me about your background and what interests you.</li>
-                <li>Keep confidential material out of email. Protected exchanges happen after the NDA is signed.</li>
-                @if (config('features.accounts') && config('features.membership'))
-                    <li>For an account or billing question, include the email address on your account.</li>
-                @endif
-            </ul>
+        <aside class="h-fit overflow-hidden rounded-2xl border border-gold/45" aria-labelledby="before-you-write">
+            <div class="collaboration-panel px-6 py-5 text-gold-light sm:px-8">
+                <h2 id="before-you-write" class="site-heading text-3xl">Before you write</h2>
+            </div>
+            <div class="site-gold-section border-t p-6 sm:p-8">
+                <ul class="site-copy list-disc space-y-3 ps-5">
+                    <li>For research collaboration, tell me about your background and what interests you.</li>
+                    <li>Keep confidential material out of email. Protected exchanges happen after the NDA is signed.</li>
+                    @if (config('features.accounts') && config('features.membership'))
+                        <li>For an account or billing question, include the email address on your account.</li>
+                    @endif
+                </ul>
+            </div>
         </aside>
     </div>
 </x-layouts::site>

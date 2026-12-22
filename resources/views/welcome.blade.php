@@ -21,7 +21,7 @@
             <div class="max-w-5xl">
                 <div class="mb-5 h-px w-14 bg-gold sm:mb-7" aria-hidden="true"></div>
                 <h1 id="hero-heading" class="home-display text-[clamp(3rem,7.3vw,7.1rem)]">
-                    Physics, gravity data <span class="home-hero-emphasis sm:block">and songs.</span>
+                    Physics, gravity data <span class="site-serif text-gold sm:block">and songs.</span>
                 </h1>
                 <p class="mt-5 max-w-lg text-base leading-relaxed text-white/90 sm:text-lg">I’m Colm Benedict. I research how existence might be built, use satellite data to study Earth’s gravity, and make music under White House Rap.</p>
                 <div class="mt-7 flex flex-wrap gap-3">
@@ -51,21 +51,25 @@
         </div>
     </section>
 
-    <section class="site-gold-section border-y" aria-labelledby="introduction-heading">
-        <div class="site-container grid gap-7 py-16 sm:py-24 md:grid-cols-[1fr_1.02fr] md:items-center lg:gap-24">
-            <h2 id="introduction-heading" class="home-display text-[clamp(2.75rem,5.4vw,5.1rem)]">Welcome to<br class="hidden lg:block"> White House Rap.</h2>
-            <div class="max-w-xl border-s-2 border-crest-navy/40 ps-5 sm:ps-7">
-                <p class="site-copy">White House Rap is the name of this site and my music project. I built it separately from my author website so the research and music could develop at their own pace.</p>
-                <p class="site-copy mt-3">Physicists can read about the framework, researchers can explore the gravity project, and anyone can follow the music. This site is a first, tentative step and is still in development.</p>
-                <a href="{{ route('about') }}" class="site-text-link mt-4">About the project <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
+    <section class="bg-ink-deep py-8 sm:py-12" aria-labelledby="introduction-heading">
+        <div class="site-container">
+            <div class="grid overflow-hidden rounded-2xl border border-gold/45 md:grid-cols-[0.88fr_1.12fr]">
+                <div class="collaboration-panel flex items-center px-6 py-8 text-white sm:px-10 md:py-12 lg:px-12">
+                    <h2 id="introduction-heading" class="home-display text-[clamp(2.5rem,4.2vw,4.25rem)]">Welcome to <span class="site-serif mt-1 block text-[clamp(2.2rem,3.4vw,3.6rem)] text-gold-light">White House Rap.</span></h2>
+                </div>
+                <div class="site-gold-section border-t px-6 py-7 sm:px-10 md:border-s md:border-t-0 md:py-10 lg:px-12">
+                    <p class="site-copy max-w-xl">White House Rap is the name of this site and my music project. I built it separately from my author website so the research and music could develop at their own pace.</p>
+                    <p class="site-copy mt-3 max-w-xl">Physicists can read about the framework, researchers can explore the gravity project, and anyone can follow the music. This site is a first, tentative step and is still in development.</p>
+                    <a href="{{ route('about') }}" class="site-text-link mt-4 rounded-sm underline decoration-brass/60 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crest-navy">About the project <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="topics" class="scroll-mt-5 bg-paper dark:bg-ink-deep" aria-labelledby="topics-heading">
+    <section id="topics" class="home-topics scroll-mt-5 border-y border-gold/70" aria-labelledby="topics-heading">
         <div class="site-container py-14 sm:py-20">
-            <div class="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 sm:mb-9">
-                <h2 id="topics-heading" class="home-display text-[clamp(2.65rem,5.1vw,4.75rem)]">Explore the topics</h2>
+            <div class="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b border-brass/35 pb-5 sm:mb-9">
+                <h2 id="topics-heading" class="home-display text-[clamp(2.5rem,4.7vw,4.5rem)]">Explore the topics</h2>
                 <a href="{{ route('topics.index') }}" class="site-text-link">View all topics <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
             </div>
 
@@ -95,45 +99,39 @@
         </div>
     </section>
 
-    <section class="bg-mist py-12 sm:py-16 dark:bg-ink" aria-labelledby="collaboration-heading">
-        <div class="site-container">
-            <div class="site-masthead collaboration-panel grid items-center gap-7 rounded-2xl border border-gold/30 p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:p-14">
-                <h2 id="collaboration-heading" class="home-display text-[clamp(2.65rem,5vw,4.75rem)]">For researchers and <span class="text-gold">collaborators</span></h2>
+    <div class="bg-ink-deep py-10 sm:py-16">
+        <div class="site-container space-y-4 sm:space-y-5">
+            <section class="collaboration-panel grid items-center gap-6 rounded-2xl border border-gold/35 p-6 text-white sm:p-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:p-12" aria-labelledby="collaboration-heading">
+                <h2 id="collaboration-heading" class="home-display text-[clamp(2.4rem,4vw,4.2rem)]">For researchers and <span class="site-serif text-gold">collaborators</span></h2>
                 <div class="max-w-xl">
-                    <p class="leading-7 text-white/90 sm:text-lg">I invite physicists and researchers to collaborate as I develop this work towards a PhD thesis. Some early-stage material is sensitive for economic, political and defence reasons, so technical work is reserved for approved researchers under a non-disclosure agreement.</p>
+                    <p class="leading-7 text-blue-100/90 sm:text-lg">I invite physicists and researchers to collaborate as I develop this work towards a PhD thesis. Some early-stage material is sensitive for economic, political and defence reasons, so technical work is reserved for approved researchers under a non-disclosure agreement.</p>
                     <div class="mt-6 flex flex-wrap gap-3">
                         <a href="{{ route('contact') }}#nda-access" class="home-action home-action-gold">Request NDA access</a>
                         <a href="{{ route('contact') }}" class="home-action home-action-light">Contact me</a>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
+            </section>
 
-    <section class="site-gold-section border-y" aria-labelledby="author-website-heading">
-        <div class="site-container grid items-center gap-5 py-12 sm:py-14 md:grid-cols-[1fr_auto]">
-            <div>
-                <h2 id="author-website-heading" class="site-heading text-3xl sm:text-4xl">Books and writing</h2>
-                <p class="mt-3 max-w-xl leading-relaxed">For my books and longer writing, visit my author website.</p>
-            </div>
-            <a href="https://authorcolmbenedict.com/" class="site-button site-button-navy justify-self-start md:justify-self-end">
-                Visit my author website <flux:icon.arrow-up-right class="size-4" aria-hidden="true" />
-            </a>
-        </div>
-    </section>
+            <div class="grid gap-4 sm:gap-5 lg:grid-cols-[0.95fr_1.05fr]">
+                <section class="site-gold-section flex flex-col items-start rounded-2xl border p-6 sm:p-9" aria-labelledby="author-website-heading">
+                    <h2 id="author-website-heading" class="site-heading text-3xl sm:text-4xl">Books and writing</h2>
+                    <p class="site-copy mt-3 mb-5 max-w-lg">For my books and longer writing, visit my author website.</p>
+                    <a href="https://authorcolmbenedict.com/" class="site-button site-button-navy mt-auto">
+                        Visit my author website <flux:icon.arrow-up-right class="size-4" aria-hidden="true" />
+                    </a>
+                </section>
 
-    <section class="bg-mist dark:bg-night-panel" aria-labelledby="latest-notices-heading">
-        <div class="site-container grid gap-7 py-14 sm:py-16 md:grid-cols-2 md:items-center">
-            <div>
-                <h2 id="latest-notices-heading" class="site-heading text-3xl sm:text-4xl">Latest from the Notice Board</h2>
-                <p class="site-copy mt-3">No notices published yet.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 md:justify-end">
-                <a href="{{ route('topics.notice-board') }}" class="site-text-link">View all notices <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
-                <a href="{{ route('topics.members-chat') }}" class="site-text-link">Explore the community <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
+                <section class="flex flex-col rounded-2xl border border-gold/30 bg-blue-panel p-6 text-white sm:p-9" aria-labelledby="latest-notices-heading">
+                    <h2 id="latest-notices-heading" class="site-heading text-3xl sm:text-4xl">Latest from the Notice Board</h2>
+                    <p class="mt-3 mb-5 leading-7 text-blue-100/85">No notices published yet.</p>
+                    <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-gold/25 pt-2">
+                        <a href="{{ route('topics.notice-board') }}" class="site-text-link text-gold-light">View all notices <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
+                        <a href="{{ route('topics.members-chat') }}" class="site-text-link text-gold-light">Explore the community <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
+                    </div>
+                </section>
             </div>
         </div>
-    </section>
+    </div>
 
     @if (config('features.accounts') && config('features.membership'))
         <div class="site-container py-12">
