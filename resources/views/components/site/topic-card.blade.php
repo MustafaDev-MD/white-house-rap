@@ -1,7 +1,7 @@
 @props(['topic', 'slug', 'featured' => false])
 
 <li {{ $attributes }}>
-    <a href="{{ route('topics.'.$slug) }}" class="site-panel group flex h-full flex-col overflow-hidden transition-colors hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt">
+    <a href="{{ route('topics.'.$slug) }}" class="site-panel group flex h-full flex-col overflow-hidden transition-colors hover:border-gold hover:bg-ivory focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt">
         @if ($featured)
             <div class="relative aspect-[16/9] overflow-hidden bg-ink">
                 <img src="{{ asset('media/'.$topic['image']) }}" alt="" width="768" height="341" loading="lazy" class="size-full object-cover motion-safe:duration-300 motion-safe:group-hover:scale-[1.04]">
@@ -14,7 +14,7 @@
         @endif
         <div @class(['flex flex-1 flex-col p-5', 'sm:flex-row sm:items-center sm:gap-4' => ! $featured])>
             @unless ($featured)
-                <span class="mb-3 grid size-10 shrink-0 place-items-center rounded-full bg-mist text-ink-deep sm:mb-0 dark:bg-white/10 dark:text-gold">
+                <span class="mb-3 grid size-10 shrink-0 place-items-center rounded-full bg-gold/35 text-ink-deep sm:mb-0 dark:bg-white/10 dark:text-gold">
                     <flux:icon :name="$topic['icon']" class="size-5" aria-hidden="true" />
                 </span>
             @endunless

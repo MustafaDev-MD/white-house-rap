@@ -51,7 +51,7 @@
         </div>
     </section>
 
-    <section class="bg-ink-deep py-8 sm:py-12" aria-labelledby="introduction-heading">
+    <section class="bg-ivory py-9 sm:py-14" aria-labelledby="introduction-heading">
         <div class="site-container">
             <div class="grid overflow-hidden rounded-2xl border border-gold/45 md:grid-cols-[0.88fr_1.12fr]">
                 <div class="collaboration-panel flex items-center px-6 py-8 text-white sm:px-10 md:py-12 lg:px-12">
@@ -99,7 +99,7 @@
         </div>
     </section>
 
-    <div class="bg-ink-deep py-10 sm:py-16">
+    <div class="bg-ivory py-11 sm:py-16">
         <div class="site-container space-y-4 sm:space-y-5">
             <section class="collaboration-panel grid items-center gap-6 rounded-2xl border border-gold/35 p-6 text-white sm:p-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:p-12" aria-labelledby="collaboration-heading">
                 <h2 id="collaboration-heading" class="home-display text-[clamp(2.4rem,4vw,4.2rem)]">For researchers and <span class="site-serif text-gold">collaborators</span></h2>
@@ -121,12 +121,12 @@
                     </a>
                 </section>
 
-                <section class="flex flex-col rounded-2xl border border-gold/30 bg-blue-panel p-6 text-white sm:p-9" aria-labelledby="latest-notices-heading">
+                <section class="flex flex-col rounded-2xl border border-line bg-mist p-6 text-ink-deep sm:p-9" aria-labelledby="latest-notices-heading">
                     <h2 id="latest-notices-heading" class="site-heading text-3xl sm:text-4xl">Latest from the Notice Board</h2>
-                    <p class="mt-3 mb-5 leading-7 text-blue-100/85">No notices published yet.</p>
-                    <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-gold/25 pt-2">
-                        <a href="{{ route('topics.notice-board') }}" class="site-text-link text-gold-light">View all notices <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
-                        <a href="{{ route('topics.members-chat') }}" class="site-text-link text-gold-light">Explore the community <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
+                    <p class="mt-3 mb-5 leading-7 text-muted">No notices published yet.</p>
+                    <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-brass/30 pt-2">
+                        <a href="{{ route('topics.notice-board') }}" class="site-text-link dark:text-cobalt-dark">View all notices <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
+                        <a href="{{ route('topics.members-chat') }}" class="site-text-link dark:text-cobalt-dark">Explore the community <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
                     </div>
                 </section>
             </div>

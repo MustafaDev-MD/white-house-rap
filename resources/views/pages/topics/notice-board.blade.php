@@ -3,8 +3,8 @@
 
     <section class="site-container py-12 sm:py-16" aria-labelledby="notices-heading">
         <h2 id="notices-heading" class="site-heading text-4xl">Latest notices</h2>
-        <div class="site-panel mt-6 flex max-w-3xl flex-wrap items-center gap-5 p-6 sm:p-8">
-            <span class="grid size-12 place-items-center rounded-xl bg-mist text-cobalt-dark dark:bg-blue-400/15 dark:text-blue-200"><flux:icon.megaphone class="size-6" aria-hidden="true" /></span>
+        <div class="site-gold-section mt-6 flex max-w-3xl flex-wrap items-center gap-5 rounded-2xl border p-6 sm:p-8">
+            <span class="grid size-12 place-items-center rounded-xl bg-crest-navy text-gold-light"><flux:icon.megaphone class="size-6" aria-hidden="true" /></span>
             <div>
                 <h3 class="text-lg font-semibold">No notices published yet</h3>
                 <p class="site-copy">Check here for updates about the project and new publications.</p>

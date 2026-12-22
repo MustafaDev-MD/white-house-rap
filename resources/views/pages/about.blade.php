@@ -3,13 +3,13 @@
     description="Colm Benedict is an author, researcher and musician developing a PhD proposal. Learn about the project and why early-stage work is protected by NDA."
     :canonical="route('about')"
 >
-    <header class="site-masthead">
-        <div class="site-container grid items-center gap-8 py-14 sm:py-20 md:grid-cols-[1.5fr_1fr] lg:gap-16">
+    <header class="site-page-header">
+        <div class="site-container grid items-center gap-8 py-12 sm:py-16 md:grid-cols-[1.35fr_1fr] lg:gap-16">
             <div>
-                <h1 class="site-masthead-title text-[clamp(2.75rem,6.5vw,5.5rem)]">About the project</h1>
-                <p class="mt-5 max-w-xl leading-relaxed text-blue-100/85 sm:text-lg">I am Colm Benedict, an independent researcher developing a PhD proposal. White House Rap is where I share the project alongside my music.</p>
+                <h1 class="site-page-title text-[clamp(2.75rem,5.4vw,5.15rem)]">About the project</h1>
+                <p class="mt-5 max-w-xl leading-relaxed text-muted sm:text-lg">I am Colm Benedict, an independent researcher developing a PhD proposal. White House Rap is where I share the project alongside my music.</p>
             </div>
-            <x-site.crest alt="White House Rap crest" class="mx-auto w-full max-w-[16rem]" />
+            <x-site.crest alt="White House Rap crest" class="mx-auto w-full max-w-[13rem]" />
         </div>
     </header>
 
@@ -36,7 +36,7 @@
             </section>
         </div>
 
-        <aside class="h-fit rounded-2xl border border-line bg-mist p-6 sm:p-8 dark:border-night-line dark:bg-night-panel" aria-labelledby="current-projects">
+        <aside class="site-panel h-fit border-s-4 border-s-gold p-6 sm:p-8" aria-labelledby="current-projects">
             <h2 id="current-projects" class="site-heading text-3xl">What I am working on</h2>
             <ul class="mt-4 divide-y divide-line dark:divide-night-line">
                 <li class="py-4"><a href="{{ route('topics.theoretical-metaphysics-research') }}" class="site-text-link">Theoretical metaphysics</a><p class="site-copy mt-1">A five-stage framework for how particles, gravity and time might arise from a higher-dimensional space.</p></li>

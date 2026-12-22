@@ -2,7 +2,7 @@
     <x-site.topic-header :$topic heading="Music by White House Rap" introduction="Music has always run alongside my research and writing. Updates and releases under White House Rap are coming soon." />
 
     <div class="site-container grid gap-5 py-12 sm:py-16 md:grid-cols-[1.18fr_1fr]">
-        <section class="rounded-2xl border border-line bg-mist p-6 sm:p-9 dark:border-night-line dark:bg-ink" aria-labelledby="listen">
+        <section class="site-gold-section rounded-2xl border p-6 sm:p-9" aria-labelledby="listen">
             <span class="grid size-11 place-items-center rounded-full bg-ink-deep text-gold"><flux:icon.musical-note class="size-6" aria-hidden="true" /></span>
             <h2 id="listen" class="site-heading mt-4 text-3xl sm:text-4xl">Recordings and releases</h2>
             <p class="site-copy mt-4">Music and recordings are coming soon. I will post release news and listening links on the Notice Board.</p>

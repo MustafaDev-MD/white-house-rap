@@ -4,9 +4,9 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
-        @include('partials.head')
+        @include('partials.head', ['useSystemAppearance' => $isHome])
     </head>
-    <body class="flex min-h-screen flex-col bg-paper text-ink antialiased dark:bg-ink-deep dark:text-white">
+    <body @class(['flex min-h-screen flex-col text-ink antialiased', 'bg-paper dark:bg-ink-deep dark:text-white' => $isHome, 'bg-ivory' => ! $isHome])>
         <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:text-cobalt">Skip to content</a>
 
         <header class="relative z-10 border-b border-gold/25 bg-crest-navy text-white">

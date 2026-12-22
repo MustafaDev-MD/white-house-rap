@@ -23,6 +23,7 @@
     --color-brass: #9d671b;
     --color-mist: #e8f0fa;
     --color-paper: #f2f6fb;
+    --color-ivory: #faf8f2;
     --color-line: #dce5f2;
     --color-muted: #4b5872;
     --color-night-panel: #131f36;
@@ -185,9 +186,9 @@ select:focus[data-flux-control] {
         --topic-shadow: #1c3461;
     }
 
-    .site-masthead {
-        background: radial-gradient(ellipse at 90% 0%, #1b3e72, transparent 68%), var(--color-ink-deep);
-        @apply relative isolate overflow-hidden border-b border-gold/25 bg-ink-deep text-white;
+    .site-page-header {
+        background-image: linear-gradient(115deg, color-mix(in srgb, var(--color-gold-surface) 28%, var(--color-ivory)), transparent 78%);
+        @apply border-b border-brass/30 bg-mist text-ink-deep;
     }
 
     .collaboration-panel {
@@ -197,7 +198,7 @@ select:focus[data-flux-control] {
     .site-gold-section {
         background-image:
             radial-gradient(ellipse at 0% 0%, #faf0d7, transparent 70%),
-            linear-gradient(115deg, var(--color-gold-surface) 25%, #d9b575);
+            linear-gradient(115deg, var(--color-gold-surface) 25%, #dfc18a);
         @apply border-brass/45 bg-gold-surface text-ink-deep;
     }
 
@@ -206,7 +207,7 @@ select:focus[data-flux-control] {
         @apply text-ink;
     }
 
-    .site-masthead-title {
+    .site-page-title {
         @apply max-w-[18ch] font-semibold leading-[0.99] tracking-[-0.057em] text-balance;
     }
 

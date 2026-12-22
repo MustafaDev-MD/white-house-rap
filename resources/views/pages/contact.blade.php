@@ -3,12 +3,12 @@
     description="Get in touch with Colm Benedict about research collaboration, NDA access, music or general enquiries."
     :canonical="route('contact')"
 >
-    <header class="site-masthead">
-        <div class="site-container grid gap-6 py-14 sm:py-20 md:grid-cols-[1.4fr_1fr] md:items-end lg:gap-12">
-            <h1 class="site-masthead-title text-[clamp(2.75rem,6.5vw,5.5rem)]">Contact and collaboration</h1>
-            <div>
-                <p class="max-w-xl leading-relaxed text-blue-100/85 sm:text-lg">If you are a physicist, researcher, collaborator or visitor who wants to get in touch, I would like to hear from you.</p>
-                <a href="mailto:info@white-house-rap.com" class="home-action home-action-light mt-5 break-all">info@white-house-rap.com <flux:icon.arrow-up-right class="size-4 shrink-0" aria-hidden="true" /></a>
+    <header class="site-page-header">
+        <div class="site-container grid gap-6 py-12 sm:py-16 md:grid-cols-[1.2fr_1fr] md:items-center lg:gap-12">
+            <h1 class="site-page-title text-[clamp(2.75rem,5.4vw,5.15rem)]">Contact and collaboration</h1>
+            <div class="site-gold-section rounded-2xl border p-6 sm:p-8">
+                <p class="site-copy max-w-xl">If you are a physicist, researcher, collaborator or visitor who wants to get in touch, I would like to hear from you.</p>
+                <a href="mailto:info@white-house-rap.com" class="site-button site-button-navy mt-5 max-w-full break-all">info@white-house-rap.com <flux:icon.arrow-up-right class="size-4 shrink-0" aria-hidden="true" /></a>
             </div>
         </div>
     </header>
