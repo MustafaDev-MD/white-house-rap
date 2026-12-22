@@ -10,7 +10,7 @@
 
             <section aria-labelledby="five-stages">
                 <h2 id="five-stages" class="site-heading text-3xl sm:text-4xl">The framework in five stages</h2>
-                <ol class="site-copy mt-5 list-decimal divide-y divide-line rounded-xl border border-linen-line bg-linen py-2 pe-5 ps-11 marker:font-semibold marker:text-ink *:py-3 *:ps-1 dark:divide-night-line dark:border-night-line dark:bg-ink dark:marker:text-gold">
+                <ol class="site-copy mt-5 list-decimal divide-y divide-line rounded-xl border border-line bg-mist py-2 pe-5 ps-11 marker:font-semibold marker:text-ink *:py-3 *:ps-1 dark:divide-night-line dark:border-night-line dark:bg-ink dark:marker:text-gold">
                     <li><strong class="text-ink dark:text-white">Configuration space.</strong> A higher-dimensional configuration space supplies the underlying mathematics.</li>
                     <li><strong class="text-ink dark:text-white">Local coincidence.</strong> At each point of existence, the proposed space coincides locally with ours, producing a five-dimensional manifold.</li>
                     <li><strong class="text-ink dark:text-white">Particle existence.</strong> In the framework, a particle emerges at each point of coincidence.</li>

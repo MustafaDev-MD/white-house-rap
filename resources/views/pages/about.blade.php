@@ -36,7 +36,7 @@
             </section>
         </div>
 
-        <aside class="h-fit rounded-2xl border border-linen-line bg-linen p-6 sm:p-8 dark:border-night-line dark:bg-night-panel" aria-labelledby="current-projects">
+        <aside class="h-fit rounded-2xl border border-line bg-mist p-6 sm:p-8 dark:border-night-line dark:bg-night-panel" aria-labelledby="current-projects">
             <h2 id="current-projects" class="site-heading text-3xl">What I am working on</h2>
             <ul class="mt-4 divide-y divide-line dark:divide-night-line">
                 <li class="py-4"><a href="{{ route('topics.theoretical-metaphysics-research') }}" class="site-text-link">Theoretical metaphysics</a><p class="site-copy mt-1">A five-stage framework for how particles, gravity and time might arise from a higher-dimensional space.</p></li>
@@ -47,7 +47,7 @@
         </aside>
     </div>
 
-    <section class="border-t border-linen-line bg-linen dark:border-night-line dark:bg-ink" aria-labelledby="work-with-me">
+    <section class="border-t border-line bg-mist dark:border-night-line dark:bg-ink" aria-labelledby="work-with-me">
         <div class="site-container py-10 sm:py-12">
             <h2 id="work-with-me" class="site-heading text-3xl sm:text-4xl">Work with me</h2>
             <p class="site-copy mt-4">If you are a physicist, researcher, funder or fellow creative, I would like to hear from you.</p>

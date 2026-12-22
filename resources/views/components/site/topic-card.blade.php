@@ -14,7 +14,7 @@
         @endif
         <div @class(['flex flex-1 flex-col p-5', 'sm:flex-row sm:items-center sm:gap-4' => ! $featured])>
             @unless ($featured)
-                <span class="mb-3 grid size-10 shrink-0 place-items-center rounded-full bg-linen text-ink-deep sm:mb-0 dark:bg-white/10 dark:text-gold">
+                <span class="mb-3 grid size-10 shrink-0 place-items-center rounded-full bg-mist text-ink-deep sm:mb-0 dark:bg-white/10 dark:text-gold">
                     <flux:icon :name="$topic['icon']" class="size-5" aria-hidden="true" />
                 </span>
             @endunless

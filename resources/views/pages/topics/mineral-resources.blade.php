@@ -14,7 +14,7 @@
             </section>
             <section aria-labelledby="mineral-work">
                 <h2 id="mineral-work" class="site-heading text-3xl sm:text-4xl">What I am doing now</h2>
-                <ul class="site-copy mt-5 list-disc divide-y divide-line rounded-xl border border-linen-line bg-linen py-2 pe-5 ps-10 *:py-3 dark:divide-night-line dark:border-night-line dark:bg-ink">
+                <ul class="site-copy mt-5 list-disc divide-y divide-line rounded-xl border border-line bg-mist py-2 pe-5 ps-10 *:py-3 dark:divide-night-line dark:border-night-line dark:bg-ink">
                     <li>Working with currently available public GOCE satellite data.</li>
                     <li>Increasing the resolution of Earth’s gravity field.</li>
                     <li>Identifying areas of interest for mineral exploration.</li>

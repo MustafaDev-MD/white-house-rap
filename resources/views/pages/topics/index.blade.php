@@ -7,7 +7,7 @@
     </header>
 
     <div class="site-container py-10 sm:py-14">
-        <p class="site-copy mb-7 flex w-fit items-start gap-2.5 rounded-lg border border-linen-line bg-linen px-4 py-2 text-sm dark:border-night-line dark:bg-ink">
+        <p class="site-copy mb-7 flex w-fit items-start gap-2.5 rounded-lg border border-line bg-mist px-4 py-2 text-sm dark:border-night-line dark:bg-ink">
             <flux:icon.lock-closed class="mt-1.5 size-4 shrink-0" aria-hidden="true" />
             <span>Technical material is reserved for approved researchers under NDA.</span>
         </p>

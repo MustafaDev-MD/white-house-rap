@@ -18,14 +18,8 @@
     --color-gold: #f2cd80;
     --color-gold-light: #ffe3a4;
     --color-crest-navy: #101e36;
-    --color-wine: #823e4d;
-    --color-wine-deep: #502834;
-    --color-brass: #ac6e24;
-    --color-sage: #dce4d4;
-    --color-pine: #2b3d33;
-    --color-linen: #f7f3eb;
-    --color-linen-line: #e9dec8;
-    --color-mist: #edf3ff;
+    --color-brass: #9d671b;
+    --color-mist: #eaf2ff;
     --color-paper: #f7f9fd;
     --color-line: #dce5f2;
     --color-muted: #4b5872;
@@ -83,21 +77,6 @@ select:focus[data-flux-control] {
 }
 
 @layer components {
-    .public-site {
-        --color-ink: #29211f;
-        --color-ink-deep: #231b1e;
-        --color-cobalt: var(--color-wine);
-        --color-cobalt-dark: #6e2e40;
-        --color-linen: #f5ecdb;
-        --color-linen-line: #e4d4b9;
-        --color-mist: #f3e6e7;
-        --color-paper: #fcf8ef;
-        --color-line: #e9ded1;
-        --color-muted: #62514e;
-        --color-night-panel: #32262b;
-        --color-night-line: #544149;
-    }
-
     .site-container {
         @apply mx-auto w-full max-w-[81rem] px-5 sm:px-8 lg:px-12;
     }
@@ -141,8 +120,8 @@ select:focus[data-flux-control] {
 
     .home-hero-shade {
         background:
-            linear-gradient(90deg, rgb(20 14 18 / 83%), rgb(35 21 27 / 52%) 43%, transparent 88%),
-            linear-gradient(0deg, #231b1e 0%, rgb(42 24 34 / 65%) 34%, transparent 77%);
+            linear-gradient(90deg, rgb(8 19 42 / 88%), rgb(14 34 66 / 58%) 43%, transparent 88%),
+            linear-gradient(0deg, var(--color-ink-deep), rgb(14 34 66 / 65%) 34%, transparent 77%);
     }
 
     .home-display {
@@ -180,32 +159,24 @@ select:focus[data-flux-control] {
     }
 
     [data-featured-topic="theoretical-metaphysics-research"] {
-        --topic-shadow: #101e36;
+        --topic-shadow: var(--color-crest-navy);
     }
 
     [data-featured-topic="mineral-resources"] {
-        --topic-shadow: #20392f;
+        --topic-shadow: #143451;
     }
 
     [data-featured-topic="music"] {
-        --topic-shadow: #492533;
+        --topic-shadow: #1c3461;
     }
 
     .site-masthead {
-        background: radial-gradient(ellipse at 90% 0%, #53333d, transparent 68%), var(--color-ink-deep);
+        background: radial-gradient(ellipse at 90% 0%, #1b3e72, transparent 68%), var(--color-ink-deep);
         @apply relative isolate overflow-hidden border-b border-gold/25 bg-ink-deep text-white;
     }
 
     .collaboration-panel {
-        background: radial-gradient(ellipse at 85% 0%, #754450, transparent 72%), var(--color-wine-deep);
-    }
-
-    .public-site .warm-section .site-copy {
-        color: var(--color-muted);
-    }
-
-    .public-site .warm-section .site-text-link {
-        color: var(--color-cobalt-dark);
+        background: radial-gradient(ellipse at 85% 0%, #274d83, transparent 72%), var(--color-crest-navy);
     }
 
     .site-masthead-title {
@@ -221,7 +192,7 @@ select:focus[data-flux-control] {
     }
 
     .contact-subject {
-        @apply flex min-h-16 items-center justify-between gap-3 rounded-lg border border-line bg-white px-4 py-3 text-sm font-semibold transition-colors hover:border-gold hover:bg-linen focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt dark:border-night-line dark:bg-night-panel dark:hover:bg-ink;
+        @apply flex min-h-16 items-center justify-between gap-3 rounded-lg border border-line bg-white px-4 py-3 text-sm font-semibold transition-colors hover:border-gold hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt dark:border-night-line dark:bg-night-panel dark:hover:bg-ink;
     }
 
     :target > .contact-subject {
@@ -243,6 +214,6 @@ select:focus[data-flux-control] {
     }
 
     .home-hero-shade {
-        background: linear-gradient(0deg, #231b1e 1%, rgb(35 27 30 / 91%) 40%, rgb(35 27 30 / 40%) 78%, rgb(35 27 30 / 18%));
+        background: linear-gradient(0deg, var(--color-ink-deep) 1%, rgb(8 19 42 / 91%) 40%, rgb(13 33 65 / 40%) 78%, rgb(13 33 65 / 18%));
     }
 }
