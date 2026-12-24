@@ -72,9 +72,9 @@
                 <div class="grid gap-9 py-12 sm:py-14 md:grid-cols-[minmax(17rem,1fr)_minmax(0,1.6fr)]">
                     <div>
                         <x-site.wordmark :href="route('home')" />
-                        <p class="mt-4 max-w-58 text-sm leading-6 text-blue-100/75">An independent home for research, culture, and conversation.</p>
+                        <p class="mt-4 max-w-58 text-sm leading-6 text-white/75">An independent home for research, culture, and conversation.</p>
                     </div>
-                    <nav aria-label="Footer navigation" class="grid gap-3 border-t border-white/15 pt-5 text-sm font-medium text-blue-100/85 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-4 md:border-s md:border-t-0 md:ps-8 md:pt-0">
+                    <nav aria-label="Footer navigation" class="grid gap-3 border-t border-white/15 pt-5 text-sm font-medium text-white/85 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-4 md:border-s md:border-t-0 md:ps-8 md:pt-0">
                         @foreach (config('topics') as $slug => $topic)
                             <a href="{{ route('topics.'.$slug) }}" class="hover:text-white hover:underline">{{ $topic['title'] }}</a>
                         @endforeach
@@ -85,7 +85,7 @@
                         @endif
                     </nav>
                 </div>
-                <div class="border-t border-white/15 py-5 text-xs text-blue-100/65">&copy; {{ now()->year }} White House Rap</div>
+                <div class="border-t border-white/15 py-5 text-xs text-white/65">&copy; {{ now()->year }} White House Rap</div>
             </div>
         </footer>
     </body>

@@ -26,9 +26,9 @@
     --color-gold: #e8bf76;
     --color-gold-light: #f6d89e;
     --color-gold-surface: #ead4a9;
-    --color-crest-navy: #101e36;
-    --color-heading-navy: #173861;
-    --color-blue-panel: #1b3253;
+    --color-crest-navy: #12264b;
+    --color-heading-navy: var(--color-crest-navy);
+    --color-blue-panel: color-mix(in srgb, var(--color-crest-navy) 91%, white);
     --color-brass: #9d671b;
     --color-mist: #e8f0fa;
     --color-paper: #f2f6fb;
@@ -89,6 +89,19 @@ select:focus[data-flux-control] {
 }
 
 @layer components {
+    .public-site {
+        --color-ink: var(--color-crest-navy);
+        --color-ink-deep: var(--color-crest-navy);
+        --color-cobalt: var(--color-crest-navy);
+        --color-cobalt-dark: var(--color-crest-navy);
+        --color-mist: color-mix(in srgb, var(--color-crest-navy) 9%, white);
+        --color-paper: color-mix(in srgb, var(--color-crest-navy) 5%, white);
+        --color-line: color-mix(in srgb, var(--color-crest-navy) 15%, white);
+        --color-muted: color-mix(in srgb, var(--color-crest-navy) 77%, white);
+        --color-night-panel: color-mix(in srgb, var(--color-crest-navy) 95%, white);
+        --color-night-line: color-mix(in srgb, var(--color-crest-navy) 77%, white);
+    }
+
     .public-site :where(h1, h2, h3, h4, h5, h6) {
         color: var(--site-heading-color, var(--color-heading-navy));
         word-spacing: 0.025em;
@@ -112,7 +125,7 @@ select:focus[data-flux-control] {
     }
 
     .site-button {
-        @apply inline-flex min-h-11 items-center justify-center gap-2.5 rounded-lg border border-transparent bg-cobalt px-4 py-2.5 text-sm font-semibold text-white hover:bg-cobalt-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt;
+        @apply inline-flex min-h-11 items-center justify-center gap-2.5 rounded-lg border border-transparent bg-cobalt px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-panel focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt;
     }
 
     .site-button-outline {
@@ -124,7 +137,7 @@ select:focus[data-flux-control] {
     }
 
     .site-text-link {
-        @apply inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-cobalt-dark hover:underline dark:text-blue-200;
+        @apply inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-cobalt-dark hover:underline dark:text-white;
     }
 
     .site-nav-link {
@@ -140,10 +153,6 @@ select:focus[data-flux-control] {
         @apply absolute inset-x-0 bottom-0 mx-auto h-px w-4 bg-gold;
     }
 
-    .site-hero-shade {
-        background: linear-gradient(90deg, #08142b 1%, rgb(8 20 43 / 96%) 23%, rgb(8 20 43 / 76%) 40%, rgb(8 20 43 / 12%) 72%), linear-gradient(0deg, rgb(8 20 43 / 82%), transparent 40%);
-    }
-
     .home-hero {
         --site-heading-color: var(--color-white);
         min-height: clamp(38rem, calc(100svh - 5rem), 60rem);
@@ -151,12 +160,12 @@ select:focus[data-flux-control] {
 
     .home-hero-shade {
         background:
-            linear-gradient(90deg, rgb(8 19 42 / 86%), rgb(13 29 53 / 47%) 43%, transparent 80%),
-            linear-gradient(0deg, rgb(8 19 42 / 96%), rgb(13 29 53 / 54%) 25%, rgb(13 29 53 / 14%) 56%, transparent 78%);
+            linear-gradient(90deg, color-mix(in srgb, var(--color-crest-navy) 86%, transparent), color-mix(in srgb, var(--color-crest-navy) 47%, transparent) 43%, transparent 80%),
+            linear-gradient(0deg, color-mix(in srgb, var(--color-crest-navy) 96%, transparent), color-mix(in srgb, var(--color-crest-navy) 54%, transparent) 25%, color-mix(in srgb, var(--color-crest-navy) 14%, transparent) 56%, transparent 78%);
     }
 
     .home-hero :where(h1, p) {
-        text-shadow: 0 2px 12px rgb(8 19 42 / 80%);
+        text-shadow: 0 2px 12px color-mix(in srgb, var(--color-crest-navy) 80%, transparent);
     }
 
     .home-display {
@@ -200,23 +209,11 @@ select:focus[data-flux-control] {
     }
 
     .home-topic-shade {
-        background: linear-gradient(0deg, var(--topic-shadow) 3%, color-mix(in srgb, var(--topic-shadow) 86%, transparent) 36%, color-mix(in srgb, var(--topic-shadow) 32%, transparent) 71%, transparent);
+        background: linear-gradient(0deg, var(--color-crest-navy) 3%, color-mix(in srgb, var(--color-crest-navy) 86%, transparent) 36%, color-mix(in srgb, var(--color-crest-navy) 32%, transparent) 71%, transparent);
     }
 
     [data-featured-topic] {
         --site-heading-color: var(--color-white);
-    }
-
-    [data-featured-topic="theoretical-metaphysics-research"] {
-        --topic-shadow: var(--color-crest-navy);
-    }
-
-    [data-featured-topic="mineral-resources"] {
-        --topic-shadow: #143451;
-    }
-
-    [data-featured-topic="music"] {
-        --topic-shadow: #1c3461;
     }
 
     .site-page-header {
@@ -226,7 +223,7 @@ select:focus[data-flux-control] {
 
     .collaboration-panel {
         --site-heading-color: var(--color-white);
-        background: radial-gradient(ellipse at 90% 0%, #233e61, transparent 70%), var(--color-crest-navy);
+        @apply bg-crest-navy;
     }
 
     .site-gold-section {
@@ -263,7 +260,7 @@ select:focus[data-flux-control] {
     }
 
     .site-copy {
-        @apply text-base leading-[1.8] text-muted dark:text-blue-100/75;
+        @apply text-base leading-[1.8] text-muted dark:text-white/75;
     }
 
     .site-panel {
@@ -272,11 +269,14 @@ select:focus[data-flux-control] {
 }
 
 @media (max-width: 47.999rem) {
-    .site-hero-shade {
-        background: linear-gradient(90deg, rgb(8 20 43 / 88%), rgb(8 20 43 / 30%)), linear-gradient(0deg, #08142b 4%, rgb(8 20 43 / 23%) 93%);
-    }
-
     .home-hero-shade {
-        background: linear-gradient(0deg, rgb(8 19 42 / 97%), rgb(8 19 42 / 87%) 34%, rgb(13 29 53 / 63%) 55%, rgb(13 29 53 / 22%) 80%, rgb(13 29 53 / 7%));
+        background: linear-gradient(
+            0deg,
+            color-mix(in srgb, var(--color-crest-navy) 97%, transparent),
+            color-mix(in srgb, var(--color-crest-navy) 87%, transparent) 34%,
+            color-mix(in srgb, var(--color-crest-navy) 63%, transparent) 55%,
+            color-mix(in srgb, var(--color-crest-navy) 22%, transparent) 80%,
+            color-mix(in srgb, var(--color-crest-navy) 7%, transparent)
+        );
     }
 }

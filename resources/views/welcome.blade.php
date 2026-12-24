@@ -104,7 +104,7 @@
             <section class="collaboration-panel grid items-center gap-6 rounded-2xl border border-gold/35 p-6 text-white sm:p-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:p-12" aria-labelledby="collaboration-heading">
                 <h2 id="collaboration-heading" class="home-display text-[clamp(2.4rem,4vw,4.2rem)]">For researchers and <span class="site-serif text-gold">collaborators</span></h2>
                 <div class="max-w-xl">
-                    <p class="leading-7 text-blue-100/90 sm:text-lg">I invite physicists and researchers to collaborate as I develop this work towards a PhD thesis. Some early-stage material is sensitive for economic, political and defence reasons, so technical work is reserved for approved researchers under a non-disclosure agreement.</p>
+                    <p class="leading-7 text-white/90 sm:text-lg">I invite physicists and researchers to collaborate as I develop this work towards a PhD thesis. Some early-stage material is sensitive for economic, political and defence reasons, so technical work is reserved for approved researchers under a non-disclosure agreement.</p>
                     <div class="mt-6 flex flex-wrap gap-3">
                         <a href="{{ route('contact') }}#nda-access" class="home-action home-action-gold">Request NDA access</a>
                         <a href="{{ route('contact') }}" class="home-action home-action-light">Contact me</a>

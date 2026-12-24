@@ -34,11 +34,11 @@
                 <a href="{{ asset('media/wellbeing-headstand.jpg') }}" target="_blank" rel="noopener" class="block aspect-[1067/1371] overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold" aria-label="Open the full-size headstand workshop photograph in a new tab">
                     <img src="{{ asset('media/wellbeing-headstand.jpg') }}" alt="A participant practising a headstand in a sunlit studio" width="1367" height="1371" loading="lazy" decoding="async" class="size-full object-cover object-[55.67%_center]">
                 </a>
-                <figcaption class="mt-2 text-sm text-blue-100/85">Headstand workshop</figcaption>
+                <figcaption class="mt-2 text-sm text-white/85">Headstand workshop</figcaption>
             </figure>
             <div class="max-w-lg md:py-5">
                 <h2 id="adrian-yoga" class="site-heading text-3xl text-gold-light sm:text-5xl">10 Minutes Yoga with Adrian</h2>
-                <p class="mt-4 leading-7 text-blue-100/90">A short guided session you can try at home between tasks or at the end of the day.</p>
+                <p class="mt-4 leading-7 text-white/90">A short guided session you can try at home between tasks or at the end of the day.</p>
                 <a href="https://youtu.be/lxuTCHJSers?is=3alIP_7DOl8vwRgT" target="_blank" rel="noopener" class="home-action home-action-gold mt-6" aria-label="Watch 10 Minutes Yoga with Adrian on YouTube (opens in a new tab)">
                     <flux:icon.play class="size-4 shrink-0" aria-hidden="true" /> Watch on YouTube <flux:icon.arrow-up-right class="size-4 shrink-0" aria-hidden="true" />
                 </a>
