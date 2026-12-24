@@ -72,7 +72,10 @@ test('the wellbeing page links to the updated yoga session and healthcare resour
     $response->assertOk()
         ->assertSeeTextInOrder(['Family Yoga Session', '10 Minutes Yoga with Adrian', 'Yoga in Healthcare Alliance'])
         ->assertSee('href="'.asset('media/wellbeing-headstand.jpg').'"', false)
-        ->assertSee('href="https://youtu.be/jtYZDrYL634?is=Si-PADgPoE-2EgJZ"', false)
+        ->assertSee('href="https://youtu.be/lxuTCHJSers?is=3alIP_7DOl8vwRgT"', false)
+        ->assertDontSee('jtYZDrYL634')
+        ->assertSeeText('A ten-minute session recorded by my daughter, with a relaxed, family-friendly take on the same routines.')
+        ->assertSeeText('The family yoga video link will be added when available.')
         ->assertSee('href="https://www.yogainhealthcarealliance.com/"', false)
         ->assertDontSeeText('Ten-Minute Yoga with Marie-Therese');
 });
