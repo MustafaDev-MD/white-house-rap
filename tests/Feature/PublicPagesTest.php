@@ -6,7 +6,7 @@ dataset('public topics', [
     ['/theoretical-metaphysics-research', 'Theoretical Metaphysics Research', 'The framework in five stages'],
     ['/music', 'Music by White House Rap', 'Recordings and releases'],
     ['/mineral-resources', 'Mineral Resources', 'The data from GOCE'],
-    ['/psychological-wellbeing', 'Psychological Wellbeing', 'Ten-Minute Yoga with Marie-Therese'],
+    ['/psychological-wellbeing', 'Psychological Wellbeing', '10 Minutes Yoga with Adrian'],
     ['/topics/notice-board', 'Notice Board', 'No notices published yet'],
     ['/topics/members-chat', 'Members Chat', 'Community discussions'],
     ['/topics/intellectual-property', 'Intellectual Property', 'Working with original material'],
@@ -64,6 +64,30 @@ test('the wellbeing page links to its canonical URL', function () {
     $response = $this->get('/psychological-wellbeing');
 
     $response->assertOk()->assertSee('<link rel="canonical" href="'.url('/psychological-wellbeing').'">', false);
+});
+
+test('the wellbeing page links to the updated yoga session and healthcare resource', function () {
+    $response = $this->get('/psychological-wellbeing');
+
+    $response->assertOk()
+        ->assertSeeTextInOrder(['Family Yoga Session', '10 Minutes Yoga with Adrian', 'Yoga in Healthcare Alliance'])
+        ->assertSee('href="'.asset('media/wellbeing-headstand.jpg').'"', false)
+        ->assertSee('href="https://youtu.be/jtYZDrYL634?is=Si-PADgPoE-2EgJZ"', false)
+        ->assertSee('href="https://www.yogainhealthcarealliance.com/"', false)
+        ->assertDontSeeText('Ten-Minute Yoga with Marie-Therese');
+});
+
+test('the wellbeing gallery links the daughter photograph and three cards at full size', function () {
+    $response = $this->get('/psychological-wellbeing');
+
+    $response->assertOk()->assertSeeInOrder([
+        'href="https://www.yogainhealthcarealliance.com/"',
+        'Last Birthday Card from My Daughter',
+        'href="'.asset('media/wellbeing-headstand.jpg').'"',
+        'href="'.asset('media/wellbeing-birthday-card-cover.png').'"',
+        'href="'.asset('media/wellbeing-birthday-card-message.png').'"',
+        'href="'.asset('media/wellbeing-birthday-card-advice.png').'"',
+    ], false);
 });
 
 test('new informational pages are public and discoverable', function (string $path, string $heading) {

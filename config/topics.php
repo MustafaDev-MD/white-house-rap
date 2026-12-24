@@ -29,9 +29,9 @@ return [
     ],
     'psychological-wellbeing' => [
         'title' => 'Psychological Wellbeing',
-        'summary' => 'Short guided sessions, including ten minutes of yoga with Marie-Therese.',
-        'meta_title' => '10 Minute Guided Yoga Session | White House Rap',
-        'meta_description' => 'Short guided wellbeing sessions, including ten minutes of yoga with Marie-Therese and a family yoga video. General information, not medical advice.',
+        'summary' => 'Short guided sessions, including 10 Minutes Yoga with Adrian, and resources for practising at home.',
+        'meta_title' => 'Psychological Wellbeing and Guided Yoga | White House Rap',
+        'meta_description' => 'Explore 10 Minutes Yoga with Adrian, a family yoga session and general wellbeing resources from White House Rap.',
         'image' => 'wellbeing.webp',
         'icon' => 'heart',
         'protected' => false,
