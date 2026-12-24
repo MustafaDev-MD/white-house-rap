@@ -71,7 +71,7 @@ test('the wellbeing page links to the updated yoga session and healthcare resour
 
     $response->assertOk()
         ->assertSeeTextInOrder(['Family Yoga Session', '10 Minutes Yoga with Adrian', 'Yoga in Healthcare Alliance'])
-        ->assertSee('href="'.asset('media/wellbeing-headstand.jpg').'"', false)
+        ->assertSee('href="'.asset('media/wellbeing-headstand-workshop.jpg').'"', false)
         ->assertSee('href="https://youtu.be/lxuTCHJSers?is=3alIP_7DOl8vwRgT"', false)
         ->assertDontSee('jtYZDrYL634')
         ->assertSeeText('A ten-minute session recorded by my daughter, with a relaxed, family-friendly take on the same routines.')
@@ -86,10 +86,10 @@ test('the wellbeing gallery links the daughter photograph and three cards at ful
     $response->assertOk()->assertSeeInOrder([
         'href="https://www.yogainhealthcarealliance.com/"',
         'Last Birthday Card from My Daughter',
-        'href="'.asset('media/wellbeing-headstand.jpg').'" target="_blank" rel="noopener"',
-        'href="'.asset('media/wellbeing-birthday-card-cover.png').'" target="_blank" rel="noopener"',
-        'href="'.asset('media/wellbeing-birthday-card-message.png').'" target="_blank" rel="noopener"',
-        'href="'.asset('media/wellbeing-birthday-card-advice.png').'" target="_blank" rel="noopener"',
+        'href="'.asset('media/wellbeing-headstand-workshop.jpg').'" target="_blank" rel="noopener"',
+        'href="'.asset('media/wellbeing-birthday-card-cover.jpg').'" target="_blank" rel="noopener"',
+        'href="'.asset('media/wellbeing-birthday-card-message.jpg').'" target="_blank" rel="noopener"',
+        'href="'.asset('media/wellbeing-birthday-card-advice.jpg').'" target="_blank" rel="noopener"',
     ], false);
 });
 

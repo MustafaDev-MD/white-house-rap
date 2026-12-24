@@ -1,6 +1,16 @@
 <x-layouts::site :meta-title="$topic['meta_title']" :description="$topic['meta_description']" :canonical="route('topics.psychological-wellbeing')">
     <x-site.topic-header :$topic introduction="This is the quiet corner of the site, created with our Psychological Wellbeing Practitioner. It offers short routines you can repeat and a few minutes to breathe." />
 
+    @php
+        $headstandPhoto = 'wellbeing-headstand-workshop.jpg';
+        $birthdayPhotographs = [
+            [$headstandPhoto, 'My daughter at a headstand workshop', 'My daughter practising a headstand in a sunlit studio'],
+            ['wellbeing-birthday-card-cover.jpg', 'Birthday card cover', 'A dark blue, starry birthday card cover addressed to Dad in gold lettering'],
+            ['wellbeing-birthday-card-message.jpg', 'Handwritten birthday message', 'The inside of the birthday card with a handwritten message to Dad'],
+            ['wellbeing-birthday-card-advice.jpg', 'Handwritten advice', 'A handwritten note with advice attributed to Dolly Parton'],
+        ];
+    @endphp
+
     <div class="site-container grid gap-10 py-12 sm:gap-14 sm:py-16">
         <section class="site-panel grid items-start gap-4 border-s-4 border-s-gold px-5 py-6 sm:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] sm:gap-8 sm:px-8 sm:py-8 lg:px-10" aria-labelledby="wellbeing-sessions">
             <h2 id="wellbeing-sessions" class="site-heading text-3xl sm:text-4xl">Sessions</h2>
@@ -31,8 +41,8 @@
 
         <section class="collaboration-panel grid items-center gap-6 rounded-2xl p-5 text-white sm:p-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14 lg:p-10" aria-labelledby="adrian-yoga">
             <figure class="mx-auto w-full max-w-[22rem]">
-                <a href="{{ asset('media/wellbeing-headstand.jpg') }}" target="_blank" rel="noopener" class="block aspect-[1067/1371] overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold" aria-label="Open the full-size headstand workshop photograph in a new tab">
-                    <img src="{{ asset('media/wellbeing-headstand.jpg') }}" alt="A participant practising a headstand in a sunlit studio" width="1367" height="1371" loading="lazy" decoding="async" class="size-full object-cover object-[55.67%_center]">
+                <a href="{{ asset('media/'.$headstandPhoto) }}" target="_blank" rel="noopener" class="block overflow-hidden rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold" aria-label="Open the full-size headstand workshop photograph in a new tab">
+                    <img src="{{ asset('media/'.$headstandPhoto) }}" alt="A participant practising a headstand in a sunlit studio" width="1081" height="1368" loading="lazy" decoding="async" class="block h-auto w-full">
                 </a>
                 <figcaption class="mt-2 text-sm text-white/85">Headstand workshop</figcaption>
             </figure>
@@ -58,30 +68,21 @@
                 <p class="text-sm leading-6 text-muted">Select a photo to view it at full size.</p>
             </div>
 
-            @php
-                $birthdayPhotographs = [
-                    ['wellbeing-headstand.jpg', 'My daughter at a headstand workshop', 'My daughter practising a headstand in a sunlit studio', 1367, 1371],
-                    ['wellbeing-birthday-card-cover.png', 'Birthday card cover', 'A dark blue, starry birthday card cover addressed to Dad in gold lettering', 1051, 1496],
-                    ['wellbeing-birthday-card-message.png', 'Handwritten birthday message', 'The inside of the birthday card with a handwritten message to Dad', 1061, 1483],
-                    ['wellbeing-birthday-card-advice.png', 'Handwritten advice', 'A handwritten note with advice attributed to Dolly Parton', 1150, 1368],
-                ];
-            @endphp
-
             <ul class="mt-5 grid grid-cols-1 gap-4 sm:mt-6 sm:grid-cols-2 lg:gap-6" aria-labelledby="birthday-gallery">
-                @foreach ($birthdayPhotographs as [$filename, $caption, $description, $width, $height])
+                @foreach ($birthdayPhotographs as [$filename, $caption, $description])
                     @php($photoUrl = asset('media/'.$filename))
                     <li>
-                        <figure class="h-full overflow-hidden rounded-xl bg-white">
-                            <a href="{{ $photoUrl }}" target="_blank" rel="noopener" class="group relative block focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-crest-navy" aria-label="{{ $caption }} (open full-size image in a new tab)">
-                                <span class="grid overflow-hidden bg-ivory sm:aspect-[4/5]">
-                                    <img src="{{ $photoUrl }}" alt="{{ $description }}" width="{{ $width }}" height="{{ $height }}" loading="lazy" decoding="async" class="block h-auto w-full self-center sm:size-full sm:min-h-0 sm:object-contain">
-                                </span>
-                                <span class="absolute end-3 top-3 grid size-10 place-items-center rounded-full bg-crest-navy text-gold-light group-hover:bg-blue-panel">
-                                    <flux:icon.arrow-up-right class="size-4" aria-hidden="true" />
-                                </span>
-                            </a>
-                            <figcaption class="min-h-12 px-4 py-3 text-sm leading-6 font-semibold text-ink">{{ $caption }}</figcaption>
-                        </figure>
+                        <a href="{{ $photoUrl }}" target="_blank" rel="noopener" class="group block h-full overflow-hidden rounded-xl bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-crest-navy" aria-label="{{ $caption }} (open full-size image in a new tab)">
+                            <figure class="flex h-full flex-col">
+                                <img src="{{ $photoUrl }}" alt="{{ $description }}" width="1081" height="1368" loading="lazy" decoding="async" class="block h-auto w-full">
+                                <figcaption class="flex min-h-14 flex-1 items-center justify-between gap-3 px-4 py-3 text-sm leading-6 font-semibold text-ink">
+                                    <span>{{ $caption }}</span>
+                                    <span class="grid size-8 shrink-0 place-items-center rounded-full bg-crest-navy text-gold-light group-hover:bg-blue-panel">
+                                        <flux:icon.arrow-up-right class="size-4" aria-hidden="true" />
+                                    </span>
+                                </figcaption>
+                            </figure>
+                        </a>
                     </li>
                 @endforeach
             </ul>
