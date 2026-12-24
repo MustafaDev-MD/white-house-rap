@@ -53,5 +53,9 @@ if (heroVideo && videoControls) {
 
     videoControls.hidden = false;
     updateVideoControls();
+
+    if (!reducedMotion.matches) {
+        playHeroVideo();
+    }
 }
 
