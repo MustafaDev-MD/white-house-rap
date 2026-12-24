@@ -9,7 +9,7 @@ Route::view('about', 'pages.about')->name('about');
 Route::view('contact', 'pages.contact')->name('contact');
 Route::view('topics', 'pages.topics.index')->name('topics.index');
 
-foreach (['theoretical-metaphysics-research', 'mineral-resources', 'music'] as $slug) {
+foreach (['theoretical-metaphysics-research', 'mineral-resources', 'music', 'psychological-wellbeing'] as $slug) {
     Route::view($slug, 'pages.topics.'.$slug, ['topic' => config('topics.'.$slug)])->name('topics.'.$slug);
     Route::permanentRedirect('topics/'.$slug, '/'.$slug);
 }

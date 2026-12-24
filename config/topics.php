@@ -27,6 +27,15 @@ return [
         'icon' => 'cube-transparent',
         'protected' => true,
     ],
+    'psychological-wellbeing' => [
+        'title' => 'Psychological Wellbeing',
+        'summary' => 'Short guided sessions, including ten minutes of yoga with Marie-Therese.',
+        'meta_title' => '10 Minute Guided Yoga Session | White House Rap',
+        'meta_description' => 'Short guided wellbeing sessions, including ten minutes of yoga with Marie-Therese and a family yoga video. General information, not medical advice.',
+        'image' => 'wellbeing.webp',
+        'icon' => 'heart',
+        'protected' => false,
+    ],
     'notice-board' => [
         'title' => 'Notice Board',
         'summary' => 'Find project announcements and publication updates.',

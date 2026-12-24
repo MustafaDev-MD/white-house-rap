@@ -6,6 +6,7 @@ dataset('public topics', [
     ['/theoretical-metaphysics-research', 'Theoretical Metaphysics Research', 'The framework in five stages'],
     ['/music', 'Music by White House Rap', 'Recordings and releases'],
     ['/mineral-resources', 'Mineral Resources', 'The data from GOCE'],
+    ['/psychological-wellbeing', 'Psychological Wellbeing', 'Ten-Minute Yoga with Marie-Therese'],
     ['/topics/notice-board', 'Notice Board', 'No notices published yet'],
     ['/topics/members-chat', 'Members Chat', 'Community discussions'],
     ['/topics/intellectual-property', 'Intellectual Property', 'Working with original material'],
@@ -19,15 +20,14 @@ test('the homepage displays the rollercoaster hero and links to the public topic
         ->assertSeeText(['Physics, gravity data', 'and songs.', 'Request NDA access'])
         ->assertSee('href="'.url('/topics').'"', false)
         ->assertSee('href="'.route('contact').'#nda-access"', false)
-        ->assertSee('href="https://authorcolmbenedict.com/"', false)
-        ->assertDontSee('/psychological-wellbeing');
+        ->assertSee('href="https://authorcolmbenedict.com/"', false);
 
-    foreach (['/theoretical-metaphysics-research', '/music', '/mineral-resources', '/topics/notice-board', '/topics/members-chat', '/topics/intellectual-property'] as $path) {
+    foreach (['/theoretical-metaphysics-research', '/music', '/mineral-resources', '/psychological-wellbeing', '/topics/notice-board', '/topics/members-chat', '/topics/intellectual-property'] as $path) {
         $response->assertSee('href="'.url($path).'"', false);
     }
 });
 
-test('the topics page lists the six public topic cards', function () {
+test('the topics page lists the seven public topic cards', function () {
     $response = $this->get('/topics');
 
     $response->assertOk()
@@ -37,12 +37,13 @@ test('the topics page lists the six public topic cards', function () {
             'Theoretical Metaphysics Research',
             'Music',
             'Mineral Resources',
+            'Psychological Wellbeing',
             'Notice Board',
             'Members Chat',
             'Intellectual Property',
             '</ul>',
         ], false)
-        ->assertDontSee('/psychological-wellbeing');
+        ->assertSee('href="'.url('/psychological-wellbeing').'"', false);
 });
 
 test('public topic pages show their own title and introduction', function (string $path, string $title, string $heading) {
@@ -57,13 +58,13 @@ test('older topic links redirect to the new canonical pages', function (string $
     $response = $this->get('/topics/'.$slug);
 
     $response->assertMovedPermanently()->assertLocation(url('/'.$slug));
-})->with(['theoretical-metaphysics-research', 'mineral-resources', 'music']);
+})->with(['theoretical-metaphysics-research', 'mineral-resources', 'music', 'psychological-wellbeing']);
 
-test('wellbeing is hidden at both its current and former URLs', function (string $path) {
-    $response = $this->get($path);
+test('the wellbeing page links to its canonical URL', function () {
+    $response = $this->get('/psychological-wellbeing');
 
-    $response->assertNotFound();
-})->with(['/psychological-wellbeing', '/topics/psychological-wellbeing']);
+    $response->assertOk()->assertSee('<link rel="canonical" href="'.url('/psychological-wellbeing').'">', false);
+});
 
 test('new informational pages are public and discoverable', function (string $path, string $heading) {
     $response = $this->get($path);
@@ -178,7 +179,8 @@ test('the sitemap lists public pages and omits account screens', function () {
         ->assertSee('<loc>'.url('/music').'</loc>', false)
         ->assertSee('<loc>'.url('/about').'</loc>', false)
         ->assertSee('<loc>'.url('/contact').'</loc>', false)
-        ->assertDontSee('/psychological-wellbeing')
+        ->assertSee('<loc>'.url('/psychological-wellbeing').'</loc>', false)
+        ->assertDontSee(url('/topics/psychological-wellbeing'))
         ->assertDontSee(url('/topics/music'))
         ->assertDontSee(url('/membership'))
         ->assertDontSee(url('/membership/checkout'))
