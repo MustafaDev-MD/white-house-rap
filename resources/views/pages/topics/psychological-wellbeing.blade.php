@@ -64,7 +64,7 @@
             </a>
         </section>
 
-        <section class="rounded-2xl bg-mist p-4 sm:p-7 lg:p-10" aria-labelledby="birthday-gallery">
+        <section class="site-panel p-4 sm:p-7 lg:p-10" aria-labelledby="birthday-gallery">
             <div class="grid gap-2 border-b border-brass/30 pb-5 sm:pb-6">
                 <h2 id="birthday-gallery" class="site-heading text-3xl sm:text-4xl">Last Birthday Card from My Daughter</h2>
                 <p class="text-sm leading-6 text-muted">Select a photo to view it at full size.</p>
