@@ -120,10 +120,14 @@ jobs:
 
           release_id="$GITHUB_SHA-$GITHUB_RUN_NUMBER-$GITHUB_RUN_ATTEMPT"
           ftp_url="ftp://$CPANEL_FTPS_HOST:$CPANEL_FTPS_PORT"
-          ftps --retry 3 --retry-connrefused --retry-max-time 90 \
+          ftps --retry 5 --retry-all-errors --retry-max-time 180 \
             --max-time 240 --upload-file "$RUNNER_TEMP/cpanel-release.tar.gz" \
             --quote "-RNFR $release_id.part" --quote "-RNTO $release_id.tar.gz" \
-            "$ftp_url/$release_id.part"
+            "$ftp_url/$release_id.part" || {
+              upload_exit_code=$?
+              echo "::error::FTPS could not upload the release. curl exited with code $upload_exit_code."
+              exit "$upload_exit_code"
+            }
           echo 'Release uploaded. Waiting for the cPanel Cron Job to apply it.'
 
           deadline=$((SECONDS + 420))
@@ -131,12 +135,12 @@ jobs:
             if status=$(ftps --max-time 20 "$ftp_url/$release_id.status" 2>/dev/null); then
               case "$status" in
                 deployed) exit 0 ;;
-                failed) echo 'The cPanel deployment failed. Check ~/white-house-rap/deploy.log in File Manager.' >&2; exit 1 ;;
+                failed) echo '::error::cPanel received the release but could not apply it. Check ~/white-house-rap/deploy.log in File Manager.'; exit 1 ;;
               esac
             fi
             sleep 10
           done
-          echo 'cPanel did not acknowledge the release. Check the FTP directory, Cron Jobs, and deploy.log.' >&2
+          echo '::error::The release uploaded, but cPanel did not acknowledge it. Check the FTP directory, Cron Jobs, and deploy.log.'
           exit 1
 
       - name: Check the live website
