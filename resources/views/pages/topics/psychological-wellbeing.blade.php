@@ -17,7 +17,9 @@
             <div class="sm:border-s sm:border-line sm:ps-8">
                 <h3 class="site-heading text-2xl sm:text-3xl">Family Yoga Session</h3>
                 <p class="site-copy mt-3 max-w-xl">A ten-minute session recorded by my daughter, with a relaxed, family-friendly take on the same routines.</p>
-                <p class="mt-4 border-t border-line pt-3 text-sm leading-6 text-muted">The family yoga video link will be added when available.</p>
+                <a href="https://youtu.be/lxuTCHJSers?is=3alIP_7DOl8vwRgT" target="_blank" rel="noopener" class="site-button site-button-navy mt-4">
+                    <flux:icon.play class="size-4 shrink-0" aria-hidden="true" /> Watch Family Yoga <span class="sr-only">(opens in a new tab)</span> <flux:icon.arrow-up-right class="size-4 shrink-0" aria-hidden="true" />
+                </a>
             </div>
         </section>
 
@@ -49,7 +51,7 @@
             <div class="max-w-lg md:py-5">
                 <h2 id="adrian-yoga" class="site-heading text-3xl text-gold-light sm:text-5xl">10 Minutes Yoga with Adrian</h2>
                 <p class="mt-4 leading-7 text-white/90">A short guided session you can try at home between tasks or at the end of the day.</p>
-                <a href="https://youtu.be/lxuTCHJSers?is=3alIP_7DOl8vwRgT" target="_blank" rel="noopener" class="home-action home-action-gold mt-6" aria-label="Watch 10 Minutes Yoga with Adrian on YouTube (opens in a new tab)">
+                <a href="https://youtu.be/jtYZDrYL634?is=Si-PADgPoE-2EgJZ" target="_blank" rel="noopener" class="home-action home-action-gold mt-6" aria-label="Watch 10 Minutes Yoga with Adrian on YouTube (opens in a new tab)">
                     <flux:icon.play class="size-4 shrink-0" aria-hidden="true" /> Watch on YouTube <flux:icon.arrow-up-right class="size-4 shrink-0" aria-hidden="true" />
                 </a>
             </div>

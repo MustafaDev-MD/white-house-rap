@@ -66,16 +66,20 @@ test('the wellbeing page links to its canonical URL', function () {
     $response->assertOk()->assertSee('<link rel="canonical" href="'.url('/psychological-wellbeing').'">', false);
 });
 
-test('the wellbeing page links to the updated yoga session and healthcare resource', function () {
+test('the wellbeing page links to both yoga sessions and the healthcare resource', function () {
     $response = $this->get('/psychological-wellbeing');
 
     $response->assertOk()
-        ->assertSeeTextInOrder(['Family Yoga Session', '10 Minutes Yoga with Adrian', 'Yoga in Healthcare Alliance'])
+        ->assertSeeInOrder([
+            'Family Yoga Session',
+            'href="https://youtu.be/lxuTCHJSers?is=3alIP_7DOl8vwRgT"',
+            '10 Minutes Yoga with Adrian',
+            'href="https://youtu.be/jtYZDrYL634?is=Si-PADgPoE-2EgJZ"',
+            'Yoga in Healthcare Alliance',
+        ], false)
         ->assertSee('href="'.asset('media/wellbeing-headstand-workshop.jpg').'"', false)
-        ->assertSee('href="https://youtu.be/lxuTCHJSers?is=3alIP_7DOl8vwRgT"', false)
-        ->assertDontSee('jtYZDrYL634')
         ->assertSeeText('A ten-minute session recorded by my daughter, with a relaxed, family-friendly take on the same routines.')
-        ->assertSeeText('The family yoga video link will be added when available.')
+        ->assertDontSeeText('The family yoga video link will be added when available.')
         ->assertSee('href="https://www.yogainhealthcarealliance.com/"', false)
         ->assertDontSeeText('Ten-Minute Yoga with Marie-Therese');
 });
@@ -102,6 +106,7 @@ test('public external links open in a new tab', function (string $page, string $
     ['/about', 'https://authorcolmbenedict.com/'],
     ['/mineral-resources', 'https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/futureeo/goce/introducing-goce'],
     ['/psychological-wellbeing', 'https://youtu.be/lxuTCHJSers?is=3alIP_7DOl8vwRgT'],
+    ['/psychological-wellbeing', 'https://youtu.be/jtYZDrYL634?is=Si-PADgPoE-2EgJZ'],
     ['/psychological-wellbeing', 'https://www.yogainhealthcarealliance.com/'],
 ]);
 
