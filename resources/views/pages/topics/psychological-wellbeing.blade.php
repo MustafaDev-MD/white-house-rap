@@ -39,7 +39,7 @@
             <div class="max-w-lg md:py-5">
                 <h2 id="adrian-yoga" class="site-heading text-3xl text-gold-light sm:text-5xl">10 Minutes Yoga with Adrian</h2>
                 <p class="mt-4 leading-7 text-blue-100/90">A short guided session you can try at home between tasks or at the end of the day.</p>
-                <a href="https://youtu.be/lxuTCHJSers?is=3alIP_7DOl8vwRgT" class="home-action home-action-gold mt-6" aria-label="Watch 10 Minutes Yoga with Adrian on YouTube">
+                <a href="https://youtu.be/lxuTCHJSers?is=3alIP_7DOl8vwRgT" target="_blank" rel="noopener" class="home-action home-action-gold mt-6" aria-label="Watch 10 Minutes Yoga with Adrian on YouTube (opens in a new tab)">
                     <flux:icon.play class="size-4 shrink-0" aria-hidden="true" /> Watch on YouTube <flux:icon.arrow-up-right class="size-4 shrink-0" aria-hidden="true" />
                 </a>
             </div>
@@ -47,8 +47,8 @@
 
         <section class="site-gold-section flex flex-wrap items-center justify-between gap-4 rounded-2xl border p-5 sm:px-8 sm:py-6" aria-labelledby="wellbeing-resources">
             <h2 id="wellbeing-resources" class="site-heading text-2xl sm:text-3xl">Yoga resources</h2>
-            <a href="https://www.yogainhealthcarealliance.com/" class="site-button site-button-navy max-w-full text-start">
-                Yoga in Healthcare Alliance <flux:icon.arrow-up-right class="size-4 shrink-0" aria-hidden="true" />
+            <a href="https://www.yogainhealthcarealliance.com/" target="_blank" rel="noopener" class="site-button site-button-navy max-w-full text-start">
+                Yoga in Healthcare Alliance <span class="sr-only">(opens in a new tab)</span> <flux:icon.arrow-up-right class="size-4 shrink-0" aria-hidden="true" />
             </a>
         </section>
 

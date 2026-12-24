@@ -116,8 +116,8 @@
                 <section class="site-gold-section flex flex-col items-start rounded-2xl border p-6 sm:p-9" aria-labelledby="author-website-heading">
                     <h2 id="author-website-heading" class="site-heading text-3xl sm:text-4xl">Books and writing</h2>
                     <p class="site-copy mt-3 mb-5 max-w-lg">For my books and longer writing, visit my author website.</p>
-                    <a href="https://authorcolmbenedict.com/" class="site-button site-button-navy mt-auto">
-                        Visit my author website <flux:icon.arrow-up-right class="size-4" aria-hidden="true" />
+                    <a href="https://authorcolmbenedict.com/" target="_blank" rel="noopener" class="site-button site-button-navy mt-auto">
+                        Visit my author website <span class="sr-only">(opens in a new tab)</span> <flux:icon.arrow-up-right class="size-4" aria-hidden="true" />
                     </a>
                 </section>
 

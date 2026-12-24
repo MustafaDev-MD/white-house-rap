@@ -86,12 +86,24 @@ test('the wellbeing gallery links the daughter photograph and three cards at ful
     $response->assertOk()->assertSeeInOrder([
         'href="https://www.yogainhealthcarealliance.com/"',
         'Last Birthday Card from My Daughter',
-        'href="'.asset('media/wellbeing-headstand.jpg').'"',
-        'href="'.asset('media/wellbeing-birthday-card-cover.png').'"',
-        'href="'.asset('media/wellbeing-birthday-card-message.png').'"',
-        'href="'.asset('media/wellbeing-birthday-card-advice.png').'"',
+        'href="'.asset('media/wellbeing-headstand.jpg').'" target="_blank" rel="noopener"',
+        'href="'.asset('media/wellbeing-birthday-card-cover.png').'" target="_blank" rel="noopener"',
+        'href="'.asset('media/wellbeing-birthday-card-message.png').'" target="_blank" rel="noopener"',
+        'href="'.asset('media/wellbeing-birthday-card-advice.png').'" target="_blank" rel="noopener"',
     ], false);
 });
+
+test('public external links open in a new tab', function (string $page, string $destination) {
+    $response = $this->get($page);
+
+    $response->assertOk()->assertSee('href="'.$destination.'" target="_blank" rel="noopener"', false);
+})->with([
+    ['/', 'https://authorcolmbenedict.com/'],
+    ['/about', 'https://authorcolmbenedict.com/'],
+    ['/mineral-resources', 'https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/futureeo/goce/introducing-goce'],
+    ['/psychological-wellbeing', 'https://youtu.be/lxuTCHJSers?is=3alIP_7DOl8vwRgT'],
+    ['/psychological-wellbeing', 'https://www.yogainhealthcarealliance.com/'],
+]);
 
 test('new informational pages are public and discoverable', function (string $path, string $heading) {
     $response = $this->get($path);

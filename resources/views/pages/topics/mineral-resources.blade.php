@@ -6,7 +6,7 @@
             <section aria-labelledby="goce-data">
                 <h2 id="goce-data" class="site-heading text-3xl sm:text-4xl">The data from GOCE</h2>
                 <p class="site-copy mt-4">The European Space Agency’s Gravity field and steady-state Ocean Circulation Explorer measured Earth’s gravity from orbit. I am working with public GOCE satellite data to improve the resolution of the gravity field.</p>
-                <a href="https://www.esa.int/Applications/Observing_the_Earth/GOCE2" class="site-text-link mt-4">Read about the ESA mission <flux:icon.arrow-up-right class="size-4" aria-hidden="true" /></a>
+                <a href="https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/futureeo/goce/introducing-goce" target="_blank" rel="noopener" class="site-text-link mt-4">Read about the ESA mission <span class="sr-only">(opens in a new tab)</span> <flux:icon.arrow-up-right class="size-4" aria-hidden="true" /></a>
             </section>
             <section aria-labelledby="why-gravity">
                 <h2 id="why-gravity" class="site-heading text-3xl sm:text-4xl">Why gravity helps</h2>
