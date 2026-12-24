@@ -9,7 +9,7 @@
                 <h1 class="site-page-title text-[clamp(2.75rem,5.4vw,5.15rem)]">About the project</h1>
                 <p class="mt-5 max-w-xl leading-relaxed text-muted sm:text-lg">I am Colm Benedict, an independent researcher developing a PhD proposal. White House Rap is where I share the project alongside my music.</p>
             </div>
-            <x-site.crest alt="White House Rap crest" class="mx-auto w-full max-w-[13rem]" />
+            <x-site.crest alt="White House Rap crest" class="mx-auto w-full max-w-[14rem] sm:max-w-[17rem] lg:max-w-[19rem]" />
         </div>
     </header>
 
@@ -36,15 +36,22 @@
             </section>
         </div>
 
-        <aside class="site-panel h-fit border-s-4 border-s-gold p-6 sm:p-8" aria-labelledby="current-projects">
-            <h2 id="current-projects" class="site-heading text-3xl">What I am working on</h2>
-            <ul class="mt-4 divide-y divide-line dark:divide-night-line">
-                <li class="py-4"><a href="{{ route('topics.theoretical-metaphysics-research') }}" class="site-text-link">Theoretical metaphysics</a><p class="site-copy mt-1">A five-stage framework for how particles, gravity and time might arise from a higher-dimensional space.</p></li>
-                <li class="py-4"><a href="{{ route('topics.mineral-resources') }}" class="site-text-link">Mineral resources</a><p class="site-copy mt-1">Using satellite gravity data to identify areas worth studying for mineral exploration.</p></li>
-                <li class="py-4"><h3 class="font-semibold">Space shielding</h3><p class="site-copy mt-1">I am interested in whether further EMD research could lead to magnetic shielding to protect astronauts from cosmic rays on long missions.</p></li>
-                <li class="pt-4"><a href="{{ route('topics.music') }}" class="site-text-link">Music</a><p class="site-copy mt-1">Updates and releases under White House Rap are coming soon.</p></li>
-            </ul>
-        </aside>
+        <div class="grid content-start gap-6 sm:gap-8">
+            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                <img src="{{ asset('media/colm-benedict-portrait.jpg') }}" alt="Portrait of Colm Benedict wearing a navy jacket and red tie" width="1231" height="1600" loading="lazy" decoding="async" class="aspect-[3/4] w-full rounded-xl object-cover">
+                <img src="{{ asset('media/colm-benedict-books.jpg') }}" alt="Colm Benedict seated in front of his bookshelves" width="1200" height="1600" loading="lazy" decoding="async" class="aspect-[3/4] w-full rounded-xl object-cover">
+            </div>
+
+            <aside class="site-panel border-s-4 border-s-gold p-6 sm:p-8" aria-labelledby="current-projects">
+                <h2 id="current-projects" class="site-heading text-3xl">What I am working on</h2>
+                <ul class="mt-4 divide-y divide-line dark:divide-night-line">
+                    <li class="py-4"><a href="{{ route('topics.theoretical-metaphysics-research') }}" class="site-text-link">Theoretical metaphysics</a><p class="site-copy mt-1">A five-stage framework for how particles, gravity and time might arise from a higher-dimensional space.</p></li>
+                    <li class="py-4"><a href="{{ route('topics.mineral-resources') }}" class="site-text-link">Mineral resources</a><p class="site-copy mt-1">Using satellite gravity data to identify areas worth studying for mineral exploration.</p></li>
+                    <li class="py-4"><h3 class="font-semibold">Space shielding</h3><p class="site-copy mt-1">I am interested in whether further EMD research could lead to magnetic shielding to protect astronauts from cosmic rays on long missions.</p></li>
+                    <li class="pt-4"><a href="{{ route('topics.music') }}" class="site-text-link">Music</a><p class="site-copy mt-1">Updates and releases under White House Rap are coming soon.</p></li>
+                </ul>
+            </aside>
+        </div>
     </div>
 
     <section class="site-container pb-12 sm:pb-16" aria-labelledby="work-with-me">

@@ -113,12 +113,17 @@
             </section>
 
             <div class="grid gap-4 sm:gap-5 lg:grid-cols-[0.95fr_1.05fr]">
-                <section class="site-gold-section flex flex-col items-start rounded-2xl border p-6 sm:p-9" aria-labelledby="author-website-heading">
-                    <h2 id="author-website-heading" class="site-heading text-3xl sm:text-4xl">Books and writing</h2>
-                    <p class="site-copy mt-3 mb-5 max-w-lg">For my books and longer writing, visit my author website.</p>
-                    <a href="https://authorcolmbenedict.com/" target="_blank" rel="noopener" class="site-button site-button-navy mt-auto">
-                        Visit my author website <span class="sr-only">(opens in a new tab)</span> <flux:icon.arrow-up-right class="size-4" aria-hidden="true" />
-                    </a>
+                <section class="site-gold-section grid gap-5 rounded-2xl border p-6 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] sm:gap-6 sm:p-8" aria-labelledby="author-website-heading">
+                    <div class="flex flex-col items-start">
+                        <h2 id="author-website-heading" class="site-heading text-3xl sm:text-4xl">Books and writing</h2>
+                        <p class="site-copy mt-3 mb-5 max-w-lg">For my books and longer writing, visit my author website.</p>
+                        <a href="https://authorcolmbenedict.com/" target="_blank" rel="noopener" class="site-button site-button-navy mt-auto">
+                            Visit my author website <span class="sr-only">(opens in a new tab)</span> <flux:icon.arrow-up-right class="size-4 shrink-0" aria-hidden="true" />
+                        </a>
+                    </div>
+                    <div class="relative aspect-[4/3] overflow-hidden rounded-xl sm:aspect-auto sm:min-h-44">
+                        <img src="{{ asset('media/colm-benedict-cafe.jpg') }}" alt="Colm Benedict seated at an outdoor café" width="1179" height="1181" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover object-[40%_35%]">
+                    </div>
                 </section>
 
                 <section class="flex flex-col rounded-2xl border border-line bg-mist p-6 text-ink-deep sm:p-9" aria-labelledby="latest-notices-heading">

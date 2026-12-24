@@ -10,7 +10,7 @@
         <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3 focus:text-cobalt">Skip to content</a>
 
         <header class="relative z-10 border-b border-gold/25 bg-crest-navy text-white">
-            <div class="site-container flex min-h-20 items-center justify-between gap-5">
+            <div class="site-container flex min-h-20 items-center justify-between gap-3 sm:gap-5">
                 <x-site.wordmark :href="route('home')" />
 
                 <nav aria-label="Main navigation" class="public-nav hidden items-center gap-5 text-sm font-medium text-white/85 md:flex lg:gap-8">
@@ -35,7 +35,7 @@
                     </div>
                 @endif
 
-                <details class="group md:hidden" data-site-menu>
+                <details class="group shrink-0 md:hidden" data-site-menu>
                     <summary class="flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-white/35 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
                         <span class="sr-only">Main navigation</span>
                         <flux:icon.bars-3 class="size-5 group-open:hidden" aria-hidden="true" />
@@ -69,12 +69,12 @@
 
         <footer class="border-t border-gold/25 bg-crest-navy text-white">
             <div class="site-container">
-                <div class="grid gap-9 py-12 sm:grid-cols-[1.05fr_2fr] sm:py-14">
+                <div class="grid gap-9 py-12 sm:py-14 md:grid-cols-[minmax(17rem,1fr)_minmax(0,1.6fr)]">
                     <div>
                         <x-site.wordmark :href="route('home')" />
                         <p class="mt-4 max-w-58 text-sm leading-6 text-blue-100/75">An independent home for research, culture, and conversation.</p>
                     </div>
-                    <nav aria-label="Footer navigation" class="grid gap-3 border-t border-white/15 pt-5 text-sm font-medium text-blue-100/85 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-4 sm:border-s sm:border-t-0 sm:ps-8 sm:pt-0">
+                    <nav aria-label="Footer navigation" class="grid gap-3 border-t border-white/15 pt-5 text-sm font-medium text-blue-100/85 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-4 md:border-s md:border-t-0 md:ps-8 md:pt-0">
                         @foreach (config('topics') as $slug => $topic)
                             <a href="{{ route('topics.'.$slug) }}" class="hover:text-white hover:underline">{{ $topic['title'] }}</a>
                         @endforeach
