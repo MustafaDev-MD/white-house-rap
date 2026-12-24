@@ -19,7 +19,7 @@
                 </span>
             @endunless
             <div class="flex-1">
-                <h3 class="text-xl leading-tight font-semibold tracking-[-0.035em]">{{ $topic['title'] }}</h3>
+                <h3 class="site-heading text-xl">{{ $topic['title'] }}</h3>
                 <p class="mt-2 text-sm leading-[1.55] text-muted dark:text-blue-100/75">{{ $topic['summary'] }}</p>
             </div>
             <span @class(['grid size-9 shrink-0 place-items-center rounded-full border border-line text-ink transition-colors group-hover:border-gold group-hover:bg-gold group-hover:text-ink-deep dark:border-night-line dark:text-gold', 'mt-4 self-end' => $featured, 'mt-3 self-end sm:mt-0 sm:self-center' => ! $featured])>

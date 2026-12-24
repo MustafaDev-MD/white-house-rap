@@ -19,6 +19,7 @@
     --color-gold-light: #f6d89e;
     --color-gold-surface: #ead4a9;
     --color-crest-navy: #101e36;
+    --color-heading-navy: #173861;
     --color-blue-panel: #1b3253;
     --color-brass: #9d671b;
     --color-mist: #e8f0fa;
@@ -80,12 +81,22 @@ select:focus[data-flux-control] {
 }
 
 @layer components {
+    .public-site :where(h1, h2, h3, h4, h5, h6) {
+        color: var(--site-heading-color, var(--color-heading-navy));
+        word-spacing: 0.025em;
+        @apply leading-[1.22] tracking-normal;
+    }
+
+    .dark .public-site {
+        --site-heading-color: var(--color-white);
+    }
+
     .site-container {
         @apply mx-auto w-full max-w-[81rem] px-5 sm:px-8 lg:px-12;
     }
 
     .site-heading {
-        @apply font-semibold leading-[1.04] tracking-[-0.048em];
+        @apply font-semibold leading-[1.22] tracking-normal;
     }
 
     .site-button {
@@ -122,22 +133,27 @@ select:focus[data-flux-control] {
     }
 
     .home-hero {
+        --site-heading-color: var(--color-white);
         min-height: clamp(38rem, calc(100svh - 5rem), 60rem);
     }
 
     .home-hero-shade {
         background:
-            linear-gradient(90deg, rgb(8 19 42 / 92%), rgb(13 29 53 / 72%) 43%, transparent 90%),
-            linear-gradient(0deg, var(--color-ink-deep), rgb(13 29 53 / 65%) 34%, transparent 77%);
+            linear-gradient(90deg, rgb(8 19 42 / 86%), rgb(13 29 53 / 47%) 43%, transparent 80%),
+            linear-gradient(0deg, rgb(8 19 42 / 96%), rgb(13 29 53 / 54%) 25%, rgb(13 29 53 / 14%) 56%, transparent 78%);
+    }
+
+    .home-hero :where(h1, p) {
+        text-shadow: 0 2px 12px rgb(8 19 42 / 80%);
     }
 
     .home-display {
-        @apply font-semibold leading-[1.02] tracking-[-0.052em] text-balance;
+        @apply font-semibold leading-[1.14] tracking-normal text-balance;
     }
 
     .site-serif {
         font-family: Georgia, Cambria, 'Times New Roman', serif;
-        @apply font-normal italic tracking-[-0.048em];
+        @apply font-normal italic tracking-normal;
     }
 
     .home-action {
@@ -162,6 +178,7 @@ select:focus[data-flux-control] {
     }
 
     .home-topics {
+        --site-heading-color: var(--color-heading-navy);
         background-image: linear-gradient(115deg, var(--color-paper), transparent 75%);
         @apply bg-mist text-ink-deep;
     }
@@ -172,6 +189,10 @@ select:focus[data-flux-control] {
 
     .home-topic-shade {
         background: linear-gradient(0deg, var(--topic-shadow) 3%, color-mix(in srgb, var(--topic-shadow) 86%, transparent) 36%, color-mix(in srgb, var(--topic-shadow) 32%, transparent) 71%, transparent);
+    }
+
+    [data-featured-topic] {
+        --site-heading-color: var(--color-white);
     }
 
     [data-featured-topic="theoretical-metaphysics-research"] {
@@ -192,10 +213,12 @@ select:focus[data-flux-control] {
     }
 
     .collaboration-panel {
+        --site-heading-color: var(--color-white);
         background: radial-gradient(ellipse at 90% 0%, #233e61, transparent 70%), var(--color-crest-navy);
     }
 
     .site-gold-section {
+        --site-heading-color: var(--color-heading-navy);
         background-image:
             radial-gradient(ellipse at 0% 0%, #faf0d7, transparent 70%),
             linear-gradient(115deg, var(--color-gold-surface) 25%, #dfc18a);
@@ -208,7 +231,7 @@ select:focus[data-flux-control] {
     }
 
     .site-page-title {
-        @apply max-w-[18ch] font-semibold leading-[0.99] tracking-[-0.057em] text-balance;
+        @apply max-w-[22ch] font-semibold leading-[1.14] tracking-normal text-balance;
     }
 
     .site-article {
@@ -228,7 +251,7 @@ select:focus[data-flux-control] {
     }
 
     .site-copy {
-        @apply text-base leading-7 text-muted dark:text-blue-100/75;
+        @apply text-base leading-[1.8] text-muted dark:text-blue-100/75;
     }
 
     .site-panel {
@@ -242,6 +265,6 @@ select:focus[data-flux-control] {
     }
 
     .home-hero-shade {
-        background: linear-gradient(0deg, var(--color-ink-deep) 1%, rgb(8 19 42 / 91%) 40%, rgb(13 33 65 / 40%) 78%, rgb(13 33 65 / 18%));
+        background: linear-gradient(0deg, rgb(8 19 42 / 97%), rgb(8 19 42 / 87%) 34%, rgb(13 29 53 / 63%) 55%, rgb(13 29 53 / 22%) 80%, rgb(13 29 53 / 7%));
     }
 }

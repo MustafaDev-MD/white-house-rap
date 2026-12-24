@@ -50,7 +50,7 @@
     <section class="site-container pb-12 sm:pb-16" aria-labelledby="work-with-me">
         <div class="grid overflow-hidden rounded-2xl border border-gold/45 md:grid-cols-[0.72fr_1.28fr]">
             <div class="collaboration-panel flex items-center px-6 py-7 text-gold-light sm:px-9 md:py-10">
-                <h2 id="work-with-me" class="site-heading text-3xl sm:text-4xl">Work with me</h2>
+                <h2 id="work-with-me" class="site-heading text-3xl text-gold-light sm:text-4xl">Work with me</h2>
             </div>
             <div class="site-gold-section border-t px-6 py-7 sm:px-9 md:border-s md:border-t-0">
                 <p class="site-copy">If you are a physicist, researcher, funder or fellow creative, I would like to hear from you.</p>

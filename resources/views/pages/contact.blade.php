@@ -29,7 +29,7 @@
         </section>
         <aside class="h-fit overflow-hidden rounded-2xl border border-gold/45" aria-labelledby="before-you-write">
             <div class="collaboration-panel px-6 py-5 text-gold-light sm:px-8">
-                <h2 id="before-you-write" class="site-heading text-3xl">Before you write</h2>
+                <h2 id="before-you-write" class="site-heading text-3xl text-gold-light">Before you write</h2>
             </div>
             <div class="site-gold-section border-t p-6 sm:p-8">
                 <ul class="site-copy list-disc space-y-3 ps-5">

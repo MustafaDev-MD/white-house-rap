@@ -20,7 +20,7 @@
         <div class="site-container flex min-h-[inherit] flex-col justify-end gap-7 pb-6 pt-24 sm:gap-10 sm:pb-8 lg:pb-10">
             <div class="max-w-5xl">
                 <div class="mb-5 h-px w-14 bg-gold sm:mb-7" aria-hidden="true"></div>
-                <h1 id="hero-heading" class="home-display text-[clamp(3rem,7.3vw,7.1rem)]">
+                <h1 id="hero-heading" class="home-display text-[clamp(2.65rem,6.6vw,6.25rem)]">
                     Physics, gravity data <span class="site-serif text-gold sm:block">and songs.</span>
                 </h1>
                 <p class="mt-5 max-w-lg text-base leading-relaxed text-white/90 sm:text-lg">I’m Colm Benedict. I research how existence might be built, use satellite data to study Earth’s gravity, and make music under White House Rap.</p>
@@ -87,7 +87,7 @@
                         <a href="{{ route('topics.'.$slug) }}" data-featured-topic="{{ $slug }}" @class(['group relative isolate flex h-full flex-col justify-end overflow-hidden rounded-xl bg-ink-deep p-6 text-white ring-1 ring-white/10 ring-inset focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt sm:p-8', 'min-h-[22rem] md:min-h-[38rem] lg:p-10' => $loop->first, 'min-h-[17rem] md:min-h-[18rem]' => ! $loop->first])>
                             <img src="{{ asset('media/'.$topic['image']) }}" alt="" width="768" height="341" loading="lazy" class="absolute inset-0 -z-20 size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105">
                             <div class="home-topic-shade absolute inset-0 -z-10" aria-hidden="true"></div>
-                            <h3 @class(['site-heading max-w-[14ch] text-balance', 'text-3xl sm:text-5xl lg:text-6xl' => $loop->first, 'text-3xl lg:text-4xl' => ! $loop->first])>{{ $topic['title'] }}</h3>
+                            <h3 @class(['site-heading max-w-[17ch] text-balance', 'text-3xl sm:text-5xl' => $loop->first, 'text-3xl lg:text-4xl' => ! $loop->first])>{{ $topic['title'] }}</h3>
                             <p class="mt-3 max-w-md text-sm leading-relaxed text-white/90 sm:text-base">{{ $topic['summary'] }}</p>
                             <span class="mt-4 flex items-center justify-between gap-3 border-t border-white/25 pt-3 text-sm font-semibold text-gold group-hover:text-gold-light group-hover:underline">
                                 {{ $linkLabel }} <flux:icon.arrow-up-right class="size-4 shrink-0" aria-hidden="true" />
@@ -122,7 +122,7 @@
                 </section>
 
                 <section class="flex flex-col rounded-2xl border border-line bg-mist p-6 text-ink-deep sm:p-9" aria-labelledby="latest-notices-heading">
-                    <h2 id="latest-notices-heading" class="site-heading text-3xl sm:text-4xl">Latest from the Notice Board</h2>
+                    <h2 id="latest-notices-heading" class="site-heading text-3xl text-heading-navy sm:text-4xl">Latest from the Notice Board</h2>
                     <p class="mt-3 mb-5 leading-7 text-muted">No notices published yet.</p>
                     <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-brass/30 pt-2">
                         <a href="{{ route('topics.notice-board') }}" class="site-text-link dark:text-cobalt-dark">View all notices <flux:icon.arrow-right class="size-4" aria-hidden="true" /></a>
